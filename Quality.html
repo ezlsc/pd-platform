@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腹膜透析平台－透析品質評估</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F3F6F8;font-family:"Noto Sans TC",system-ui,sans-serif;color:#1F2933}
+a{color:#0B5E66}a:hover{color:#073F45}
+button,input,select{font-family:inherit}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 1400px; display: flex; flex-direction: column; background: #F3F6F8">
+
+<header style="background: {{brand}}; color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; min-height: 64px">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg aria-hidden="true" width="34" height="34" viewbox="0 0 34 34" fill="none" stroke="#FFFFFF" stroke-width="1.8"><circle cx="17" cy="17" r="15"></circle><path d="M17 8c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: 1px">花蓮</span>
+<span style="width: 1px; height: 26px; background: rgba(255,255,255,0.5)"></span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: 1px">腹膜透析作業平台</span>
+</div>
+<nav aria-label="主選單" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; align-self: stretch">
+<a href="Main.html" style="display: flex; align-items: center; padding: 0 16px; min-height: 52px; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none">病人排程</a>
+<a href="MyPatients.html" style="display: flex; align-items: center; padding: 0 20px; min-height: 52px; margin-top: 12px; background: #FFFFFF; color: {{brand}}; font-weight: 700; font-size: 17px; text-decoration: none; border-radius: 6px 6px 0 0">我的病人</a>
+<a href="Announce.html" style="display: flex; align-items: center; padding: 0 16px; min-height: 52px; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none">透析公告</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; color: {{brand}}; display: flex; align-items: center; justify-content: center; font-weight: 700">個</span>
+<span style="font-size: 15px">個管護理師</span>
+</div>
+</header>
+
+<div style="background: #FFFFFF; border-bottom: 1px solid #D9E2E8; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 24px">
+<div style="display: flex; align-items: center; border: 1px solid #D9E2E8; border-radius: 6px; background: #F8FAFB">
+<button type="button" aria-label="上一位病人" style="width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer; color: #334E68" onclick="{{dcAct}}" data-act="上一位病人"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<span style="padding: 0 8px; font-size: 15px; font-weight: 500">[APD] PD0000317 黃建國</span>
+<button type="button" aria-label="下一位病人" style="width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer; color: #334E68" onclick="{{dcAct}}" data-act="下一位病人"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<aside aria-label="功能選單" style="flex: 1 1 220px; max-width: 240px; background: #FFFFFF; border-right: 1px solid #D9E2E8; padding: 12px 0; display: flex; flex-direction: column; gap: 4px">
+<a href="MyPatients.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; color: #1F2933; font-size: 14px; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>回到「我的病人」列表</a>
+<div style="padding: 8px 16px 12px; border-bottom: 1px solid #E4EBF0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 700">黃建國</span>
+<span style="font-size: 13px; color: #52606D">PD0000317</span>
+</div>
+<span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">腹膜透析護理作業</span>
+<a href="Patient.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">臨床護理評估</a>
+<a href="NursingNote.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">護理紀錄</a>
+<a href="Education.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">衛教寶典</a>
+<a href="Prescription.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">透析處方</a>
+<a href="Anemia.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">EPO、鐵劑</a>
+<a href="Catheter.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">植管紀錄</a>
+<a href="Events.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">病患異動／要事記錄</a>
+<a href="Profile.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">個人資料</a>
+<a href="Visit.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">訪視紀錄</a>
+<span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">醫師看診</span>
+<a href="DoctorNote.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">醫師記錄</a>
+<span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">檢驗檢查查詢</span>
+<a href="Labs.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">血液血清檢驗</a>
+<span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">透析品質評估</span>
+<button data-dc-for="{{side}}" data-dc-as="s" type="button" onclick="{{s.pick}}" style="text-align: left; min-height: 40px; margin: 0 8px; padding: 0 20px; border: 0; border-radius: 6px; font-size: 14px; cursor: pointer; background: {{s.bg}}; color: {{s.fg}}; font-weight: {{s.weight}}">{{s.label}}</button>
+<span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">醫療批價</span>
+<a href="Billing.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">批價作業</a>
+</aside>
+
+<main style="flex: 999 1 900px; min-width: 0; box-sizing: border-box; padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px; padding-bottom: 4px; border-bottom: 2px solid {{brand}}"><h1 style="margin: 0; font-size: 24px; color: #3B1C3A">{{tabTitle}}</h1></div>
+
+<div data-dc-if="{{t0}}" style="display: flex; flex-direction: column; gap: 14px">
+<div role="toolbar" aria-label="護理計畫工具" style="display: flex; flex-wrap: wrap; gap: 6px; background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; padding: 8px">
+<button data-dc-for="{{tools}}" data-dc-as="b" type="button" style="display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid #D9E2E8; border-radius: 6px; background: #FFFFFF; color: {{b.color}}; font-size: 14px; cursor: pointer" onclick="{{dcAct}}" data-act="{{b.label}}"><svg aria-hidden="true" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="{{b.icon}}"></path></svg>{{b.label}}</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<div data-dc-for="{{caseInfo}}" data-dc-as="f" style="flex: 1 1 140px; background: #FFFFFF; border: 1px solid #C9D6DF; border-radius: 6px; padding: 4px 12px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #52606D">{{f.label}}</span><span style="font-size: 16px">{{f.value}}</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<nav aria-label="紀錄日期" style="flex: 1 1 150px; max-width: 170px; background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<span style="padding: 10px 14px; background: #F8FAFB; border-bottom: 1px solid #D9E2E8; font-size: 14px; font-weight: 700">紀錄日期</span>
+<button data-dc-for="{{dates}}" data-dc-as="d" type="button" onclick="{{d.pick}}" style="min-height: 40px; padding: 0 14px; border: 0; border-bottom: 1px solid #EEF2F5; text-align: left; font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer; background: {{d.bg}}; color: {{d.fg}}; font-weight: {{d.weight}}">{{d.label}}</button>
+</nav>
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden">
+<div style="padding: 10px 16px; border-bottom: 1px solid #D9E2E8; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px">護理焦點／問題</h2><span style="font-size: 13px; color: #52606D">進行中 {{openCount}} 項・已結案 {{closedCount}} 項</span></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="background: #F8FAFB; color: #334E68; font-size: 12px; text-align: left">
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8; width: 40px">#</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">護理焦點／問題</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">開始日期</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">護理人員</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">結案日期</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">結案原因</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">結案人員</th>
+</tr></thead>
+<tbody>
+<tr data-dc-for="{{plans}}" data-dc-as="p" style="background: {{p.bg}}; color: {{p.fg}}">
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5">{{p.no}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5; font-weight: 500"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: {{p.dot}}; margin-right: 8px"></span>{{p.name}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{p.start}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5">{{p.by}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{p.end}}</td>
+<td style="padding: 4px 8px; border-bottom: 1px solid #EEF2F5"><select aria-label="結案原因" style="min-height: 32px; padding: 0 6px; border: 1px solid #D9E2E8; border-radius: 4px; font-size: 13px; background: #FFFFFF; color: #1F2933"><option>{{p.reason}}</option><option>問題解決</option><option>問題部分解決</option><option>轉介</option><option>病人轉出</option></select></td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5">{{p.closer}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden">
+<div style="padding: 10px 16px; border-bottom: 1px solid #D9E2E8; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px">護理指導紀錄</h2><button type="button" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 6px; background: #2F855A; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer" onclick="{{dcAct}}" data-act="＋ 新增指導">＋ 新增指導</button></div>
+<table style="width: 100%; border-collapse: collapse; font-size: 14px">
+<thead><tr style="background: #F8FAFB; color: #334E68; font-size: 12px; text-align: left">
+<th scope="col" style="padding: 8px 16px; border-bottom: 1px solid #D9E2E8">指導日期</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">指導項目</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">護理師</th>
+</tr></thead>
+<tbody>
+<tr data-dc-for="{{teach}}" data-dc-as="t">
+<td style="padding: 8px 16px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{t.date}}</td>
+<td style="padding: 6px 8px; border-bottom: 1px solid #EEF2F5"><span data-dc-for="{{t.items}}" data-dc-as="i" style="display: inline-block; margin: 2px 4px 2px 0; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; background: {{i.bg}}; color: {{i.fg}}">{{i.label}}</span></td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5">{{t.by}}</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+</div>
+</div>
+
+<div data-dc-if="{{t1}}" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<div data-dc-for="{{compStats}}" data-dc-as="s" style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #52606D">{{s.label}}</span><span style="font-size: 26px; font-weight: 700; color: {{s.color}}">{{s.value}}</span><span style="font-size: 12px; color: #52606D">{{s.sub}}</span></div>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden">
+<div style="padding: 10px 16px; border-bottom: 1px solid #D9E2E8; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px">導管併發症紀錄</h2><button type="button" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 6px; background: {{brand}}; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer" onclick="{{dcAct}}" data-act="＋ 新增事件">＋ 新增事件</button></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 980px; border-collapse: collapse; font-size: 14px; text-align: center">
+<thead><tr style="background: #F8FAFB; color: #334E68; font-size: 12px">
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">發生日期</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">併發症類別</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">症狀／評估</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">菌種／檢查</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">處置</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">轉歸</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">結束日期</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">護理人員</th>
+</tr></thead>
+<tbody>
+<tr data-dc-for="{{comps}}" data-dc-as="c">
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{c.date}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5"><span style="display: inline-block; padding: 2px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; background: {{c.bg}}; color: {{c.fg}}">{{c.type}}</span></td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5; text-align: left">{{c.sx}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5">{{c.bug}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5; text-align: left">{{c.tx}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5">{{c.outcome}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{c.end}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5">{{c.by}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<span style="font-size: 13px; color: #52606D">發生率＝事件數 ÷ 腹膜透析病人年（本病人 PD 年資 3.7 年）。類別：出口處感染、隧道感染、腹膜炎、導管移位、引流不良、滲漏、疝氣、導管阻塞。</span>
+</div>
+
+<div data-dc-if="{{t2}}" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<nav aria-label="PET 檢測日期" style="flex: 1 1 160px; max-width: 190px; background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<span style="padding: 10px 14px; background: #F8FAFB; border-bottom: 1px solid #D9E2E8; font-size: 14px; font-weight: 700">PET 檢測</span>
+<button data-dc-for="{{petList}}" data-dc-as="p" type="button" onclick="{{p.pick}}" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 14px; border: 0; border-bottom: 1px solid #EEF2F5; font-size: 14px; cursor: pointer; background: {{p.bg}}; color: {{p.fg}}; font-weight: {{p.weight}}"><span style="font-variant-numeric: tabular-nums">{{p.date}}</span><span>{{p.cls}}</span></button>
+</nav>
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section style="background: #FFFFFF; border: 1px solid #C7DFEA; border-radius: 8px; overflow: hidden">
+<h2 style="margin: 0; padding: 10px 16px; background: #E8F3F8; color: #0B4A52; font-size: 16px">腹膜平衡試驗（PET）{{pet.date}}</h2>
+<div style="padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div data-dc-for="{{pet.cond}}" data-dc-as="f" style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; border-bottom: 1px solid #BCCCDC"><span style="font-size: 12px; color: #52606D">{{f.label}}</span><span style="font-size: 16px">{{f.value}}</span></div>
+</div>
+<div style="padding: 0 16px 16px; overflow-x: auto">
+<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; text-align: center">
+<thead><tr style="background: #F8FAFB; color: #334E68; font-size: 12px">
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8; text-align: left">檢體</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">0 小時</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">2 小時</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">4 小時</th>
+</tr></thead>
+<tbody>
+<tr data-dc-for="{{pet.rows}}" data-dc-as="r"><th scope="row" style="padding: 8px; border-bottom: 1px solid #EEF2F5; text-align: left; font-weight: 500">{{r.label}}</th><td style="padding: 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{r.h0}}</td><td style="padding: 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{r.h2}}</td><td style="padding: 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{r.h4}}</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px">判讀結果</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+<div data-dc-for="{{pet.results}}" data-dc-as="r" style="background: #F8FAFB; border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #52606D">{{r.label}}</span><span style="font-size: 22px; font-weight: 700">{{r.value}}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #52606D">腹膜運輸分類（依 4 小時 D/P Cr）</span>
+<div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 6px; overflow: hidden; font-size: 13px; text-align: center">
+<div data-dc-for="{{pet.bands}}" data-dc-as="b" style="padding: 10px 4px; background: {{b.bg}}; color: {{b.fg}}; font-weight: {{b.weight}}; display: flex; flex-direction: column; gap: 2px"><span>{{b.label}}</span><span style="font-size: 11px">{{b.range}}</span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #334E68">{{pet.note}}</p>
+</section>
+</div>
+</div>
+
+<div data-dc-if="{{t3}}" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<div data-dc-for="{{adq.kpis}}" data-dc-as="k" style="background: #FFFFFF; border: 1px solid {{k.border}}; border-radius: 8px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #52606D">{{k.label}}</span><span style="font-size: 28px; font-weight: 700; color: {{k.color}}">{{k.value}}</span><span style="font-size: 12px; color: {{k.color}}">{{k.sub}}</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px">
+<section data-dc-for="{{adq.groups}}" data-dc-as="g" style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden">
+<h2 style="margin: 0; padding: 10px 16px; background: {{g.bg}}; color: {{g.fg}}; font-size: 15px">{{g.title}}</h2>
+<div style="padding: 12px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label data-dc-for="{{g.fields}}" data-dc-as="f" style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #52606D">{{f.label}}<input type="number" step="any" value="{{f.value}}" onchange="{{f.set}}" style="min-height: 38px; box-sizing: border-box; padding: 0 8px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; color: #1F2933; font-variant-numeric: tabular-nums"></label>
+</div>
+</section>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden">
+<h2 style="margin: 0; padding: 10px 16px; background: #F8FAFB; font-size: 15px; border-bottom: 1px solid #D9E2E8">計算明細</h2>
+<table style="width: 100%; border-collapse: collapse; font-size: 14px">
+<tbody>
+<tr data-dc-for="{{adq.detail}}" data-dc-as="d"><th scope="row" style="padding: 8px 16px; border-bottom: 1px solid #EEF2F5; text-align: left; font-weight: 500; width: 40%">{{d.label}}</th><td style="padding: 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums; font-weight: 700">{{d.value}}</td><td style="padding: 8px 16px; border-bottom: 1px solid #EEF2F5; font-size: 12px; color: #52606D">{{d.how}}</td></tr>
+</tbody>
+</table>
+</section>
+<span style="font-size: 13px; color: #52606D">輸入數值後即時計算。V 以 Watson 公式、BSA 以 DuBois 公式估算；殘腎 CCr 取尿素與肌酸酐清除率平均。目標值請依院內規範與 ISPD 指引設定。</span>
+</div>
+
+</main>
+</div>
+<div data-dc-if="{{dcHasToast}}" role="status" style="position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 50; max-width: calc(100% - 32px); box-sizing: border-box; padding: 12px 20px; border-radius: 8px; background: #1F2933; color: #FFFFFF; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.25)">{{dcToast}}</div>
+</div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 0, date: 0, pet: 0,
+      a: { age: 62, ht: 168, wt: 65.1, male: 1, sBun: 59, sCr: 10.9, dVol: 8.6, dBun: 44, dCr: 6.2, uVol: 0.35, uBun: 350, uCr: 70 } };
+  }
+  _dcRv() {
+    var self = this, st = this.state;
+    var brand = this.props.brand ?? '#7A3E78';
+    var tabNames = ['護理計畫', '導管併發症', '腹膜功能評估（PET）', '24 小時透析量評估'];
+    var tabs = tabNames.map(function (label, i) {
+      var on = st.tab === i;
+      return { label: label, sel: on ? 'true' : 'false', bg: on ? '#E3D3E2' : 'transparent', fg: on ? '#3B1C3A' : '#334E68', weight: on ? '700' : '400', pick: function () { self.setState({ tab: i }); } };
+    });
+    var side = tabNames.concat(['腹膜炎紀錄']).map(function (label, i) {
+      var on = st.tab === i;
+      return { label: label, bg: on ? '#F1E4F0' : 'transparent', fg: on ? '#5B2558' : '#1F2933', weight: on ? '700' : '400', pick: function () { if (i < 4) self.setState({ tab: i }); } };
+    });
+
+    var I = { search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', plus: 'M12 5v14M5 12h14', find: 'M4 6h16M4 12h10M4 18h7', up: 'M12 19V5M6 11l6-6 6 6', down: 'M12 5v14M6 13l6 6 6-6', save: 'M5 4h11l3 3v13H5zM8 4v5h7V4', print: 'M7 9V4h10v5M6 18H4v-7h16v7h-2M7 14h10v6H7z', stop: 'M6 6l12 12M18 6L6 18', book: 'M5 4h10l4 4v12H5zM9 12h6M9 16h6' };
+    var tools = [['焦點問題總表', I.search, '#334E68'], ['新增護理焦點', I.plus, '#2F855A'], ['護理紀錄查詢', I.find, '#334E68'], ['上移', I.up, '#334E68'], ['下移', I.down, '#334E68'], ['存檔', I.save, '#1D4ED8'], ['列印總表', I.print, '#334E68'], ['全停', I.stop, '#B91C1C'], ['衛教單張', I.book, '#334E68']]
+      .map(function (b) { return { label: b[0], icon: b[1], color: b[2] }; });
+    var caseInfo = [{ label: '案號', value: '1120302001' }, { label: '病歷號', value: 'PD0000317' }, { label: '姓名', value: '黃建國' }, { label: '性別', value: '男' }, { label: '主治醫師', value: '吳醫師' }];
+    var ds = ['115/11/17', '115/11/05', '115/10/31', '115/10/20', '115/10/01', '115/09/15', '115/08/20', '115/07/02', '115/06/09', '115/05/20'];
+    var dates = ds.map(function (d, i) { var on = st.date === i; return { label: d, bg: on ? brand : '#FFFFFF', fg: on ? '#FFFFFF' : '#1F2933', weight: on ? '700' : '400', pick: function () { self.setState({ date: i }); } }; });
+    var P = [
+      [2, '腹膜透析課程指導', '112/02/14', '陳護理師', '', '', ''],
+      [6, '體液容積過量（體重增加過多）', '115/11/05', '陳護理師', '', '', ''],
+      [7, '血磷過高', '115/06/09', '陳護理師', '', '', ''],
+      [8, '血鉀過低', '115/09/15', '劉護理師', '', '', ''],
+      [9, '營養不良（白蛋白偏低）', '115/10/31', '陳護理師', '', '', ''],
+      [10, '潛在危險性感染（出口處）', '115/11/05', '陳護理師', '', '', ''],
+      [5, '腹膜炎', '115/10/20', '陳護理師', '115/10/31', '問題解決', '陳護理師'],
+      [3, '開始腹膜透析', '112/02/15', '陳護理師', '112/03/02', '問題解決', '陳護理師'],
+      [4, '植管術後護理', '112/02/10', '劉護理師', '112/02/24', '問題解決', '陳護理師'],
+      [1, '術前護理', '112/02/08', '劉護理師', '112/02/10', '問題解決', '陳護理師']
+    ];
+    var plans = P.map(function (p) { var closed = !!p[4]; return { no: p[0], name: p[1], start: p[2], by: p[3], end: p[4], reason: p[5] || '', closer: p[6], bg: closed ? '#F8FAFB' : '#FFFFFF', fg: closed ? '#52606D' : '#1F2933', dot: closed ? '#9AA5B1' : brand }; });
+    var openCount = P.filter(function (p) { return !p[4]; }).length;
+    var chip = { '檢驗報告': ['#FDE2E2', '#991B1B'], '低鉀飲食': ['#FEF3C7', '#7C2D12'], '高鉀飲食': ['#FEF3C7', '#7C2D12'], '低磷飲食': ['#FDE8D7', '#9A3412'], '衛教影片': ['#DCEAF7', '#1E3A8A'], '運動': ['#E6F0F3', '#0B4A52'], '換液技術': ['#F1E4F0', '#5B2558'], '出口處護理': ['#F1E4F0', '#5B2558'], '感染預防': ['#FDE2E2', '#991B1B'] };
+    var teach = [
+      ['115/11/09', ['檢驗報告', '高鉀飲食'], '陳護理師'], ['115/10/31', ['換液技術', '感染預防'], '陳護理師'], ['115/10/19', ['檢驗報告', '低磷飲食'], '劉護理師'],
+      ['115/10/12', ['衛教影片'], '陳護理師'], ['115/10/05', ['運動'], '劉護理師'], ['115/09/16', ['檢驗報告', '高鉀飲食'], '陳護理師'], ['115/09/09', ['出口處護理'], '陳護理師']
+    ].map(function (t) { return { date: t[0], by: t[2], items: t[1].map(function (l) { var c = chip[l]; return { label: l, bg: c[0], fg: c[1] }; }) }; });
+
+    var cc = { '腹膜炎': ['#FDE2E2', '#991B1B'], '出口處感染': ['#FDE8D7', '#9A3412'], '導管移位': ['#DCEAF7', '#1E3A8A'], '引流不良': ['#EEF2F5', '#334E68'] };
+    var comps = [
+      ['115/10/20', '腹膜炎', '引流液混濁、腹痛、37.8°C', '[培養結果]', '腹腔內抗生素 14 天、換液技術再評核', '痊癒', '115/11/03', '陳護理師'],
+      ['115/03/03', '出口處感染', '出口處紅腫、分泌物', '[培養結果]', '口服抗生素、加強出口處護理', '痊癒', '115/03/17', '陳護理師'],
+      ['114/06/01', '引流不良', '引流緩慢、警報頻繁', 'KUB：導管尖端上移', '軟便劑、調整姿勢無效 → 轉外科', '改善', '114/06/05', '劉護理師'],
+      ['114/06/03', '導管移位', '—', 'KUB', '導管復位手術', '痊癒', '114/06/05', '劉護理師'],
+      ['113/09/12', '出口處感染', '出口處痂皮、輕微紅', '[培養結果]', '局部抗生素藥膏', '痊癒', '113/09/26', '陳護理師']
+    ].map(function (c) { var t = cc[c[1]]; return { date: c[0], type: c[1], sx: c[2], bug: c[3], tx: c[4], outcome: c[5], end: c[6], by: c[7], bg: t[0], fg: t[1] }; });
+    var years = 3.7;
+    var nPerit = 1, nExit = 2;
+    var compStats = [
+      { label: '腹膜炎', value: nPerit + ' 次', sub: '發生率 ' + (nPerit / years).toFixed(2) + ' 次／病人年', color: '#991B1B' },
+      { label: '出口處感染', value: nExit + ' 次', sub: '發生率 ' + (nExit / years).toFixed(2) + ' 次／病人年', color: '#9A3412' },
+      { label: '機械性併發症', value: '2 次', sub: '引流不良、導管移位', color: '#1E3A8A' },
+      { label: '距上次腹膜炎', value: '29 天', sub: '115/10/20 發生', color: '#1F2933' }
+    ];
+
+    var PET = [
+      { date: '115/08/20', h0: [0.8, 2350], h2: [3.9, 1080], h4: [6.2, 740], s: [8.6, 128], dvol: 2300, cls: 'HA' },
+      { date: '115/02/18', h0: [0.7, 2360], h2: [3.6, 1120], h4: [5.9, 800], s: [8.4, 124], dvol: 2400, cls: 'HA' },
+      { date: '114/08/12', h0: [0.7, 2380], h2: [3.3, 1210], h4: [5.4, 880], s: [8.3, 120], dvol: 2450, cls: 'LA' },
+      { date: '112/04/10', h0: [0.6, 2390], h2: [3.0, 1290], h4: [4.9, 960], s: [8.0, 118], dvol: 2500, cls: 'LA' }
+    ];
+    var classify = function (r) { return r >= 0.81 ? 'H' : r >= 0.65 ? 'HA' : r >= 0.5 ? 'LA' : 'L'; };
+    var petList = PET.map(function (p, i) { var on = st.pet === i; return { date: p.date, cls: classify(p.h4[0] / p.s[0]), bg: on ? brand : '#FFFFFF', fg: on ? '#FFFFFF' : '#1F2933', weight: on ? '700' : '400', pick: function () { self.setState({ pet: i }); } }; });
+    var p = PET[st.pet];
+    var dpcr = p.h4[0] / p.s[0], dd0 = p.h4[1] / p.h0[1], cls = classify(dpcr);
+    var names = { H: '高運輸（H）', HA: '高平均運輸（HA）', LA: '低平均運輸（LA）', L: '低運輸（L）' };
+    var pet = {
+      date: p.date,
+      cond: [{ label: '透析液', value: '2.5% Dextrose' }, { label: '灌入量', value: '2,000 mL' }, { label: '留置時間', value: '4 小時' }, { label: '引流量', value: p.dvol.toLocaleString() + ' mL' }],
+      rows: [
+        { label: '透析液 Cr (mg/dL)', h0: p.h0[0], h2: p.h2[0], h4: p.h4[0] },
+        { label: '透析液 Glucose (mg/dL)', h0: p.h0[1], h2: p.h2[1], h4: p.h4[1] },
+        { label: '血清 Cr (mg/dL)', h0: '—', h2: p.s[0], h4: '—' },
+        { label: '血清 Glucose (mg/dL)', h0: '—', h2: p.s[1], h4: '—' }
+      ],
+      results: [{ label: '4 小時 D/P Cr', value: dpcr.toFixed(2) }, { label: '4 小時 D/D0 Glucose', value: dd0.toFixed(2) }, { label: '淨脫水量', value: (p.dvol - 2000) + ' mL' }, { label: '運輸分類', value: cls }],
+      bands: [['L', '低運輸', '< 0.50'], ['LA', '低平均', '0.50–0.64'], ['HA', '高平均', '0.65–0.80'], ['H', '高運輸', '≥ 0.81']].map(function (b) {
+        var on = b[0] === cls; return { label: b[1] + '（' + b[0] + '）', range: b[2], bg: on ? '#0B5E66' : '#E6F0F3', fg: on ? '#FFFFFF' : '#334E68', weight: on ? '700' : '400' }; }),
+      note: '本次為' + names[cls] + '。' + (cls === 'H' || cls === 'HA' ? '小分子清除較快、葡萄糖吸收較快，長時間留置脫水效果可能較差，可與醫師討論縮短留置或使用 Icodextrin。' : '小分子清除較慢，可與醫師討論增加留置時間或透析量。') + '（判讀建議僅供參考，處方依醫囑。）'
+    };
+
+    var a = st.a;
+    var setA = function (k) { return function (e) { var n = Object.assign({}, st.a); n[k] = parseFloat(e.target.value) || 0; self.setState({ a: n }); }; };
+    var V = a.male ? 2.447 - 0.09516 * a.age + 0.1074 * a.ht + 0.3362 * a.wt : -2.097 + 0.1069 * a.ht + 0.2466 * a.wt;
+    var BSA = 0.007184 * Math.pow(a.wt, 0.425) * Math.pow(a.ht, 0.725);
+    var dpU = a.sBun ? a.dBun / a.sBun : 0, dpC = a.sCr ? a.dCr / a.sCr : 0, upU = a.sBun ? a.uBun / a.sBun : 0, upC = a.sCr ? a.uCr / a.sCr : 0;
+    var ktvP = V ? dpU * a.dVol * 7 / V : 0, ktvR = V ? upU * a.uVol * 7 / V : 0, ktv = ktvP + ktvR;
+    var ccrP = dpC * a.dVol * 7, ccrR = ((upU + upC) / 2) * a.uVol * 7, ccr = BSA ? (ccrP + ccrR) * 1.73 / BSA : 0;
+    var ok = function (b) { return b ? '#0B5E66' : '#B45309'; };
+    var adq = {
+      kpis: [
+        { label: '週總 Kt/V', value: ktv.toFixed(2), sub: ktv >= 1.7 ? '已達目標 ≥ 1.7' : '未達目標 ≥ 1.7', color: ok(ktv >= 1.7), border: ktv >= 1.7 ? '#B9D5E2' : '#F3C9A6' },
+        { label: '腹膜 Kt/V', value: ktvP.toFixed(2), sub: '佔 ' + (ktv ? Math.round(ktvP / ktv * 100) : 0) + '%', color: '#1F2933', border: '#D9E2E8' },
+        { label: '殘腎 Kt/V', value: ktvR.toFixed(2), sub: '佔 ' + (ktv ? Math.round(ktvR / ktv * 100) : 0) + '%', color: '#1F2933', border: '#D9E2E8' },
+        { label: '週 CCr', value: ccr.toFixed(1), sub: 'L/1.73m²・' + (ccr >= 50 ? '已達 ≥ 50' : '未達 ≥ 50'), color: ok(ccr >= 50), border: ccr >= 50 ? '#B9D5E2' : '#F3C9A6' }
+      ],
+      groups: [
+        { title: '病人資料與血清', bg: '#FBEFF2', fg: '#7F1D3A', fields: [
+          { label: '年齡（歲）', value: a.age, set: setA('age') }, { label: '性別（男 1／女 0）', value: a.male, set: setA('male') },
+          { label: '身高（cm）', value: a.ht, set: setA('ht') }, { label: '體重（kg）', value: a.wt, set: setA('wt') },
+          { label: '血清 BUN（mg/dL）', value: a.sBun, set: setA('sBun') }, { label: '血清 Cr（mg/dL）', value: a.sCr, set: setA('sCr') } ] },
+        { title: '24 小時透析液', bg: '#E8F3F8', fg: '#0B4A52', fields: [
+          { label: '引流總量（L）', value: a.dVol, set: setA('dVol') }, { label: '透析液 BUN（mg/dL）', value: a.dBun, set: setA('dBun') },
+          { label: '透析液 Cr（mg/dL）', value: a.dCr, set: setA('dCr') } ] },
+        { title: '24 小時尿液', bg: '#FFF7E6', fg: '#7C2D12', fields: [
+          { label: '尿量（L）', value: a.uVol, set: setA('uVol') }, { label: '尿 BUN（mg/dL）', value: a.uBun, set: setA('uBun') },
+          { label: '尿 Cr（mg/dL）', value: a.uCr, set: setA('uCr') } ] }
+      ],
+      detail: [
+        { label: '總體水 V', value: V.toFixed(1) + ' L', how: 'Watson 公式' },
+        { label: '體表面積 BSA', value: BSA.toFixed(2) + ' m²', how: 'DuBois 公式' },
+        { label: 'D/P 尿素', value: dpU.toFixed(2), how: '透析液 BUN ÷ 血清 BUN' },
+        { label: 'U/P 尿素', value: upU.toFixed(2), how: '尿 BUN ÷ 血清 BUN' },
+        { label: '腹膜 Kt/V', value: ktvP.toFixed(2), how: 'D/P 尿素 × 引流量 × 7 ÷ V' },
+        { label: '殘腎 Kt/V', value: ktvR.toFixed(2), how: 'U/P 尿素 × 尿量 × 7 ÷ V' },
+        { label: '腹膜 CCr', value: ccrP.toFixed(1) + ' L/週', how: 'D/P Cr × 引流量 × 7' },
+        { label: '殘腎 CCr', value: ccrR.toFixed(1) + ' L/週', how: '（尿素＋肌酸酐清除率）÷ 2' },
+        { label: '週 CCr（校正）', value: ccr.toFixed(1) + ' L/1.73m²', how: '（腹膜＋殘腎）× 1.73 ÷ BSA' }
+      ]
+    };
+
+    return { brand: brand, tabs: tabs, side: side, tabTitle: tabNames[st.tab], t0: st.tab === 0, t1: st.tab === 1, t2: st.tab === 2, t3: st.tab === 3,
+      tools: tools, caseInfo: caseInfo, dates: dates, plans: plans, openCount: openCount, closedCount: P.length - openCount, teach: teach,
+      comps: comps, compStats: compStats, petList: petList, pet: pet, adq: adq };
+  }
+
+  renderVals() {
+    var v = this._dcRv() || {};
+    var self = this, t = (this.state && this.state.dcToast) || '';
+    var M = {"上一位病人": "示範版只有一位病人；正式系統會切換到上一位病人", "下一位病人": "示範版只有一位病人；正式系統會切換到下一位病人", "存檔": "已存檔（示範版不會保留資料）", "儲存": "已儲存（示範版不會保留資料）", "刪除": "正式系統會先跳出確認，再刪除這筆資料", "刪除這筆換管紀錄": "正式系統會先跳出確認，再刪除這筆換管紀錄", "清空": "已清空表單（示範）", "提交": "已提交（示範）", "送出批價": "已送出批價（示範）", "取消": "已取消本次批價（示範）", "＋ 新增批價": "已新增一筆空白批價（示範）", "－ 進入刪除模式": "刪除模式：正式系統可勾選要刪除的批價項目", "從歷史批價匯入": "正式系統會帶入上一次的批價項目", "新增": "已新增一筆空白紀錄（示範）", "編輯": "已進入編輯（示範）", "加入交班": "已加入特殊交班清單（示範）", "查詢": "查詢完成（示範資料）", "開立檢驗": "正式系統會開啟檢驗開單畫面", "列印總表": "正式系統會產生列印用總表", "衛教單張": "正式系統會開啟衛教單張列印", "新增評估": "已新增一筆評估（示範）", "帶入": "已帶入此版本醫囑（示範）", "送出交班": "已送出交班（示範）", "匯入 APD 機器紀錄": "正式系統會讀取 APD 機器資料", "＋ 新增紀錄": "已新增一筆居家紀錄（示範）", "新處方": "已建立一張空白新處方（示範）", "＋ 新增聯絡人": "已新增一位聯絡人（示範）", "＋ 新增指導": "已新增一筆護理指導（示範）", "＋ 新增事件": "已新增一筆事件（示範）", "上傳照片": "正式系統會開啟拍照／上傳照片", "刪除照片": "正式系統會先確認再刪除照片", "更新列表": "列表已更新", "新增公告": "已開啟一則空白公告（示範）", "進入刪除模式": "刪除模式：正式系統可勾選要刪除的公告", "收合清單": "正式系統可收合左側公告清單", "編號清單": "「編號清單」：文字編輯器將於正式系統提供", "底線": "「底線」：文字編輯器將於正式系統提供", "附加檔案": "「附加檔案」：文字編輯器將於正式系統提供", "復原": "「復原」：文字編輯器將於正式系統提供", "螢光標記": "「螢光標記」：文字編輯器將於正式系統提供", "項目符號清單": "「項目符號清單」：文字編輯器將於正式系統提供", "文字顏色": "「文字顏色」：文字編輯器將於正式系統提供", "插入連結": "「插入連結」：文字編輯器將於正式系統提供", "插入圖片": "「插入圖片」：文字編輯器將於正式系統提供", "粗體": "「粗體」：文字編輯器將於正式系統提供", "斜體": "「斜體」：文字編輯器將於正式系統提供", "重做": "「重做」：文字編輯器將於正式系統提供", "插入表格": "「插入表格」：文字編輯器將於正式系統提供"};
+    v.dcToast = t;
+    v.dcHasToast = !!t;
+    v.dcAct = function (e) {
+      var el = e && e.currentTarget, a = el && el.getAttribute ? (el.getAttribute('data-act') || '') : '';
+      self.setState({ dcToast: M[a] || ('「' + a + '」將於正式系統串接院內資料') });
+      clearTimeout(self._dcT);
+      self._dcT = setTimeout(function () { self.setState({ dcToast: '' }); }, 2600);
+    };
+    return v;
+  }
+}
+DC.mount(Component, {"brand": "#7A3E78"});
+</script>
+</body>
+</html>

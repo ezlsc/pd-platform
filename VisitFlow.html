@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腹膜透析平台－回診流程圖</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;color:#1F2933}
+a{color:#5B2558}a:hover{color:#3B1C3A}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="width: 1720px; min-height: 900px; box-sizing: border-box; padding: 48px 56px; background: #FFFFFF; display: flex; flex-direction: column; gap: 28px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 30px; color: #3B1C3A">腹膜透析回診流程圖</h1>
+<p style="margin: 0; font-size: 15px; color: #52606D">病人回診當天由抽血開始，依序完成 7 個步驟；每一步下方標示負責人員與平台上對應的作業頁面</p>
+</div>
+
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch">
+<li data-dc-for="{{steps}}" data-dc-as="s" style="flex: 1 1 0; min-width: 0; display: flex; align-items: stretch">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+<div style="height: 168px; box-sizing: border-box; padding: 16px 12px; border-radius: 12px; background: {{s.bg}}; color: {{s.fg}}; border: 2px solid {{s.border}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: {{s.numBg}}; color: {{s.numFg}}; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700">{{s.n}}</span>
+<span style="font-size: 21px; font-weight: 700; line-height: 1.25">{{s.title}}</span>
+<span style="font-size: 13px; line-height: 1.4; opacity: 0.9">{{s.where}}</span>
+</div>
+<div style="padding: 10px 12px; border-radius: 8px; background: #F8FAFB; border: 1px solid #E4EBF0; display: flex; flex-direction: column; gap: 6px; flex: 1">
+<div data-dc-if="{{s.hasNote}}" role="note" style="display: flex; gap: 6px; align-items: flex-start; padding: 8px 10px; margin-bottom: 4px; border-radius: 6px; background: #FEF3C7; border: 1px solid #F59E0B; color: #78350F; font-size: 14px; font-weight: 700; line-height: 1.4"><svg aria-hidden="true" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex: none; margin-top: 2px"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg><span>備註：{{s.note}}</span></div>
+<span style="font-size: 12px; color: #52606D">負責人員</span>
+<span style="font-size: 15px; font-weight: 700">{{s.who}}</span>
+<span style="font-size: 12px; color: #52606D; margin-top: 4px">工作重點</span>
+<span data-dc-for="{{s.tasks}}" data-dc-as="t" style="font-size: 14px; line-height: 1.45">・{{t}}</span>
+<span style="font-size: 12px; color: #52606D; margin-top: 4px">平台頁面</span>
+<a data-dc-for="{{s.pages}}" data-dc-as="p" href="{{p.href}}" style="font-size: 14px; font-weight: 700; text-decoration: none">→ {{p.label}}</a>
+</div>
+</div>
+<div data-dc-if="{{s.arrow}}" aria-hidden="true" style="flex: none; width: 40px; height: 168px; display: flex; align-items: center; justify-content: center"><svg width="34" height="20" viewbox="0 0 34 20" fill="none" stroke="#7B8794" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 3l8 7-8 7"></path></svg></div>
+</li>
+</ol>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: #334E68">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #E8F3F8; border: 2px solid #7FB3C8"></span>檢驗</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #F5EFF6; border: 2px solid #B98AB7"></span>護理師作業</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #7A3E78"></span>醫師看診</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #FBEFF2; border: 2px solid #D99AAE"></span>批價領藥</span>
+</div>
+
+</div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    var C = {
+      lab: { bg: '#E8F3F8', fg: '#0B4A52', border: '#7FB3C8', numBg: '#0B4A52', numFg: '#FFFFFF' },
+      rn: { bg: '#F5EFF6', fg: '#3B1C3A', border: '#B98AB7', numBg: '#7A3E78', numFg: '#FFFFFF' },
+      md: { bg: '#7A3E78', fg: '#FFFFFF', border: '#7A3E78', numBg: '#FFFFFF', numFg: '#7A3E78' },
+      bill: { bg: '#FBEFF2', fg: '#7F1D3A', border: '#D99AAE', numBg: '#7F1D3A', numFg: '#FFFFFF' }
+    };
+    var S = [
+      ['lab', '抽血', '檢驗科抽血站', '檢驗科', ['依醫囑抽血', '需空腹項目先確認'], [['血液血清檢驗', 'Labs.html']], '每個月 1 號以後才可以抽血'],
+      ['rn', '插卡報到', '腹膜透析診間', '個管護理師', ['插健保卡報到', '確認身分與當日排程'], [['病人排程（報到）', 'Main.html'], ['我的病人', 'MyPatients.html']]],
+      ['rn', '檢查傷口', '腹膜透析診間', '個管護理師', ['出口處評估與換藥', '生命徵象、體重、水腫'], [['臨床護理評估', 'Patient.html'], ['植管紀錄', 'Catheter.html']]],
+      ['rn', '衛教', '腹膜透析診間', '個管護理師', ['依問題給予衛教', '寫 DART 護理紀錄'], [['護理紀錄', 'NursingNote.html']]],
+      ['rn', '叫藥水', '腹膜透析診間', '個管護理師', ['確認透析液種類與數量', '向廠商（Vantive）訂購'], [['透析處方', 'Prescription.html']]],
+      ['md', '看診', '腎臟科診間', '主治醫師', ['判讀檢驗結果', '調整處方、EPO／鐵劑'], [['醫師記錄', 'DoctorNote.html'], ['EPO、鐵劑', 'Anemia.html']]],
+      ['bill', '批價領藥', '批價櫃檯／藥局', '批價人員', ['批價透析費用與醫材', '領取口服藥'], [['批價作業', 'Billing.html']]]
+    ];
+    var steps = S.map(function (s, i) {
+      return Object.assign({ hasNote: !!s[6], note: s[6] || '', n: i + 1, title: s[1], where: s[2], who: s[3], tasks: s[4], pages: s[5].map(function (p) { return { label: p[0], href: p[1] }; }), arrow: i < S.length - 1 }, C[s[0]]);
+    });
+    return { steps: steps };
+  }
+}
+DC.mount(Component, {});
+</script>
+</body>
+</html>

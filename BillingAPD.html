@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腹膜透析平台－批價作業（APD）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F3F6F8;font-family:"Noto Sans TC",system-ui,sans-serif;color:#1F2933}
+a{color:#0B5E66}a:hover{color:#073F45}
+button,input,select{font-family:inherit}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 1300px; display: flex; flex-direction: column; background: #F3F6F8">
+
+<header style="background: {{brand}}; color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; min-height: 64px">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg aria-hidden="true" width="34" height="34" viewbox="0 0 34 34" fill="none" stroke="#FFFFFF" stroke-width="1.8"><circle cx="17" cy="17" r="15"></circle><path d="M17 8c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: 1px">花蓮</span>
+<span style="width: 1px; height: 26px; background: rgba(255,255,255,0.5)"></span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: 1px">腹膜透析作業平台</span>
+</div>
+<nav aria-label="主選單" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; align-self: stretch">
+<a href="Main.html" style="display: flex; align-items: center; padding: 0 16px; min-height: 52px; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none">病人排程</a>
+<a href="MyPatients.html" style="display: flex; align-items: center; padding: 0 20px; min-height: 52px; margin-top: 12px; background: #FFFFFF; color: {{brand}}; font-weight: 700; font-size: 17px; text-decoration: none; border-radius: 6px 6px 0 0">我的病人</a>
+<a href="Announce.html" style="display: flex; align-items: center; padding: 0 16px; min-height: 52px; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none">透析公告</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; color: {{brand}}; display: flex; align-items: center; justify-content: center; font-weight: 700">個</span>
+<span style="font-size: 15px">個管護理師</span>
+</div>
+</header>
+
+<div style="background: #FFFFFF; border-bottom: 1px solid #D9E2E8; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<div style="display: flex; align-items: center; border: 1px solid #D9E2E8; border-radius: 6px; background: #F8FAFB">
+<button type="button" aria-label="上一位病人" style="width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer; color: #334E68" onclick="{{dcAct}}" data-act="上一位病人"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<span style="padding: 0 8px; font-size: 15px; font-weight: 500">[APD] PD0000317 黃建國</span>
+<button type="button" aria-label="下一位病人" style="width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer; color: #334E68" onclick="{{dcAct}}" data-act="下一位病人"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+<span style="font-size: 15px; color: #334E68">回診於 115年11月18日 上午 的 PD 門診</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: #1D4ED8; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer" onclick="{{dcAct}}" data-act="儲存"><svg aria-hidden="true" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 4v5h7V4M8 20v-6h8v6"></path></svg>儲存</button>
+<button type="button" style="display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: #2F855A; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer" onclick="{{dcAct}}" data-act="送出批價"><svg aria-hidden="true" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l16-8-6 16-3-6z"></path></svg>送出批價</button>
+<button type="button" style="display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid #B91C1C; border-radius: 6px; background: #FFFFFF; color: #B91C1C; font-size: 15px; cursor: pointer" onclick="{{dcAct}}" data-act="取消"><svg aria-hidden="true" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"></path></svg>取消</button>
+</div>
+</div>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<aside aria-label="功能選單" style="flex: 1 1 220px; max-width: 240px; background: #FFFFFF; border-right: 1px solid #D9E2E8; padding: 12px 0; display: flex; flex-direction: column; gap: 4px">
+<a href="MyPatients.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; color: #1F2933; font-size: 14px; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>回到「我的病人」列表</a>
+<div style="padding: 8px 16px 12px; border-bottom: 1px solid #E4EBF0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 700">黃建國</span>
+<span style="font-size: 13px; color: #52606D">PD0000317</span>
+</div>
+<span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">腹膜透析護理作業</span>
+<a href="Patient.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">臨床護理評估</a>
+<a href="NursingNote.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">護理紀錄</a>
+<a href="Education.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">衛教寶典</a>
+<a href="Prescription.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">透析處方</a>
+<a href="Anemia.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">EPO、鐵劑</a>
+<a href="Catheter.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">植管紀錄</a>
+<a href="Events.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">病患異動／要事記錄</a>
+<a href="Profile.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">個人資料</a>
+<a href="Visit.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">訪視紀錄</a>
+<span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">醫師看診</span>
+<a href="DoctorNote.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">醫師記錄</a>
+<span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">檢驗檢查查詢</span>
+<a href="Labs.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">血液血清檢驗</a>
+<span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">透析品質評估</span>
+<a href="Quality.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">護理計畫</a>
+<a href="Infection.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">導管併發症</a>
+<a href="PET.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">腹膜功能評估（PET）</a>
+<a href="Adequacy.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">24 小時透析量評估</a>
+<span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">醫療批價</span>
+<a href="#" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #5B2558; font-weight: 700; background: #F1E4F0; text-decoration: none">批價作業</a>
+</aside>
+
+<main style="flex: 999 1 900px; min-width: 0; box-sizing: border-box; padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 14px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; border-bottom: 2px solid {{brand}}">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px"><h1 style="margin: 0; font-size: 24px; color: #3B1C3A">批價作業</h1><nav aria-label="批價類別" style="display: flex; flex-wrap: wrap; background: #EEF2F5; border-radius: 6px; padding: 3px"><a href="Billing.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">CAPD</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; background: {{brand}}; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none">APD</a><a href="BillingSupply.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">一般醫材</a><a href="BillingSelf.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">自費品項</a><a href="BillingSDM.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">SDM</a></nav></div>
+<div role="tablist" aria-label="檢視方式" style="display: flex; gap: 4px">
+<button data-dc-for="{{views}}" data-dc-as="t" type="button" role="tab" aria-selected="{{t.sel}}" onclick="{{t.pick}}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 6px 6px 0 0; font-size: 15px; cursor: pointer; background: {{t.bg}}; color: {{t.fg}}; font-weight: {{t.weight}}">{{t.label}}</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+
+<nav aria-label="批價紀錄" style="flex: 1 1 260px; max-width: 300px; background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 8px; background: #F8FAFB; border-bottom: 1px solid #D9E2E8; display: flex; justify-content: space-between; gap: 6px">
+<button type="button" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 6px; background: {{brand}}; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer" onclick="{{dcAct}}" data-act="＋ 新增批價">＋ 新增批價</button>
+<button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid #F3C4C4; border-radius: 6px; background: #FFFFFF; color: #B91C1C; font-size: 13px; cursor: pointer" onclick="{{dcAct}}" data-act="－ 進入刪除模式">－ 進入刪除模式</button>
+</div>
+<button data-dc-for="{{history}}" data-dc-as="h" type="button" onclick="{{h.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border: 0; border-bottom: 1px solid #EEF2F5; text-align: left; cursor: pointer; background: {{h.bg}}">
+<span style="font-size: 14px; font-weight: 700; color: #1F2933">{{h.title}}</span>
+<span style="font-size: 12px; color: #52606D">建立於：{{h.created}}</span>
+<span style="display: flex; justify-content: space-between; width: 100%; font-size: 12px; color: #52606D"><span>{{h.sent}}</span><span style="padding: 1px 8px; border-radius: 10px; font-weight: 700; background: {{h.tagBg}}; color: {{h.tagFg}}">{{h.status}}</span></span>
+</button>
+</nav>
+
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+
+<div data-dc-if="{{isEdit}}" style="display: flex; flex-direction: column; gap: 14px">
+<section style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden">
+<div style="padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; background: #F8FAFB; border-bottom: 1px solid #D9E2E8">
+<h2 style="margin: 0; font-size: 15px">技術費 <span style="font-size: 12px; font-weight: 400; color: #52606D">（可複選）</span></h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; color: #334E68"><span>計價期間：115/11/18～115/12/15</span><button type="button" style="min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: {{brand}}; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer" onclick="{{dcAct}}" data-act="從歷史批價匯入">從歷史批價匯入</button></div>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; text-align: center">
+<thead><tr style="color: #334E68; font-size: 12px">
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8; width: 56px">計入</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">代號</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8; text-align: left">收費項目</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">單價</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">天數／次數</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">小計</th>
+</tr></thead>
+<tbody>
+<tr data-dc-for="{{techRows}}" data-dc-as="t" style="background: {{t.bg}}">
+<td style="padding: 6px 8px; border-bottom: 1px solid #EEF2F5"><input type="checkbox" aria-label="計入 {{t.name}}" checked="{{t.on}}" onchange="{{t.toggle}}" style="width: 18px; height: 18px; accent-color: {{brand}}"></td>
+<td style="padding: 6px 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{t.code}}</td>
+<td style="padding: 6px 8px; border-bottom: 1px solid #EEF2F5; text-align: left">{{t.name}}</td>
+<td style="padding: 6px 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{t.priceLabel}}</td>
+<td style="padding: 4px 8px; border-bottom: 1px solid #EEF2F5"><input type="number" min="0" aria-label="{{t.name}} 天數或次數" value="{{t.qty}}" onchange="{{t.setQty}}" style="width: 80px; min-height: 36px; box-sizing: border-box; padding: 0 8px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 14px; text-align: center"></td>
+<td style="padding: 6px 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums; font-weight: {{t.weight}}">{{t.sub}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="padding: 10px 16px; text-align: right; font-size: 14px; color: #334E68">技術費小計：<b style="color: #1F2933">{{techSub}}</b> 元</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden">
+<div role="tablist" aria-label="品項類別" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #D9E2E8">
+<button data-dc-for="{{cats}}" data-dc-as="c" type="button" role="tab" aria-selected="{{c.sel}}" onclick="{{c.pick}}" style="min-height: 48px; border: 0; background: transparent; font-size: 15px; cursor: pointer; color: {{c.fg}}; font-weight: {{c.weight}}; box-shadow: inset 0 -3px 0 {{c.bar}}">{{c.label}}</button>
+</div>
+<div style="padding: 8px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; background: #F8FAFB; border-bottom: 1px solid #EEF2F5">
+<span style="font-size: 14px; font-weight: 700; color: #334E68">{{catTitle}}</span>
+<span style="font-size: 13px; color: #52606D">{{catNote}}</span>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; text-align: center">
+<thead><tr style="color: #334E68; font-size: 12px">
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">代號</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8; text-align: left">收費項目</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">單價</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">數量</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">小計</th>
+</tr></thead>
+<tbody>
+<tr data-dc-for="{{items}}" data-dc-as="r" style="background: {{r.bg}}">
+<td style="padding: 6px 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{r.code}}</td>
+<td style="padding: 6px 8px; border-bottom: 1px solid #EEF2F5; text-align: left">{{r.name}}</td>
+<td style="padding: 6px 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{r.price}}</td>
+<td style="padding: 4px 8px; border-bottom: 1px solid #EEF2F5">
+<span style="display: inline-flex; align-items: center; border: 1px solid #D9E2E8; border-radius: 6px; overflow: hidden">
+<button type="button" aria-label="減少" onclick="{{r.dec}}" style="width: 36px; height: 36px; border: 0; background: #F8FAFB; font-size: 18px; cursor: pointer; color: #334E68">−</button>
+<span style="min-width: 40px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums">{{r.qty}}</span>
+<button type="button" aria-label="增加" onclick="{{r.inc}}" style="width: 36px; height: 36px; border: 0; background: #F8FAFB; font-size: 18px; cursor: pointer; color: #334E68">+</button>
+</span>
+</td>
+<td style="padding: 6px 8px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums; font-weight: {{r.subWeight}}">{{r.sub}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden">
+<h2 style="margin: 0; padding: 10px 16px; background: #F8FAFB; font-size: 15px; border-bottom: 1px solid #D9E2E8">批價總覽</h2>
+<table style="width: 100%; border-collapse: collapse; font-size: 14px">
+<thead><tr style="color: #334E68; font-size: 12px; text-align: left">
+<th scope="col" style="padding: 8px 16px; border-bottom: 1px solid #D9E2E8">代號</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8">項目</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8; text-align: right">單價</th>
+<th scope="col" style="padding: 8px; border-bottom: 1px solid #D9E2E8; text-align: right">數量</th>
+<th scope="col" style="padding: 8px 16px; border-bottom: 1px solid #D9E2E8; text-align: right">金額</th>
+</tr></thead>
+<tbody>
+<tr data-dc-for="{{summary}}" data-dc-as="s">
+<td style="padding: 8px 16px; border-bottom: 1px solid #EEF2F5; font-variant-numeric: tabular-nums">{{s.code}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5">{{s.name}}<span style="margin-left: 6px; font-size: 12px; color: #52606D">{{s.tag}}</span></td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5; text-align: right; font-variant-numeric: tabular-nums">{{s.price}}</td>
+<td style="padding: 8px; border-bottom: 1px solid #EEF2F5; text-align: right; font-variant-numeric: tabular-nums">{{s.qty}}</td>
+<td style="padding: 8px 16px; border-bottom: 1px solid #EEF2F5; text-align: right; font-variant-numeric: tabular-nums">{{s.amt}}</td>
+</tr>
+</tbody>
+</table>
+<div style="padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 28px; font-size: 15px; background: #FBF7FB">
+<span>合計：<b style="font-size: 20px; font-variant-numeric: tabular-nums">{{total}}</b> 元</span>
+</div>
+</section>
+<span style="font-size: 13px; color: #52606D">代號、收費項目與金額取自 APD 收費表；價格請以健保署與院內最新公告為準。</span>
+
+</div>
+</div>
+</main>
+</div>
+<div data-dc-if="{{dcHasToast}}" role="status" style="position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 50; max-width: calc(100% - 32px); box-sizing: border-box; padding: 12px 20px; border-radius: 8px; background: #1F2933; color: #FFFFFF; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.25)">{{dcToast}}</div>
+</div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 0, cat: 0, hist: 0,
+      tech: { '58011AC': [true, 28], '58028E': [true, 28], '58011AB': [false, 1], '58028C': [false, 1], '58026C': [false, 1] },
+      qty: { EPD250: 28, EPD350: 28, EPD7520: 28 } };
+  }
+  _dcRv() {
+    var self = this, st = this.state;
+    var brand = this.props.brand ?? '#7A3E78';
+    var fmt = function (n) { var r = Math.round(n * 100) / 100; var s = r.toFixed(r % 1 ? 2 : 0); return s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    var T = [
+      { code: '58011AB', name: 'APD 門診追蹤處置費', price: 8870, unit: '' },
+      { code: '58011AC', name: 'APD 以天計價處置費', price: 295.67, unit: '／天' },
+      { code: '58028C', name: 'APD 機器金', price: 2000, unit: '' },
+      { code: '58028E', name: 'APD 機器日租金', price: 67, unit: '／天' },
+      { code: '58026C', name: '腹膜透析居家訪視', price: 1200, unit: '／次' }
+    ];
+    var techAmt = 0, summary = [], total = 0;
+    var techRows = T.map(function (t) {
+      var v = st.tech[t.code], on = v[0], q = v[1], sub = on ? t.price * q : 0;
+      techAmt += sub;
+      if (on && q) summary.push({ code: t.code, name: t.name, tag: '技術費', price: fmt(t.price), qty: q, amt: fmt(sub) });
+      var set = function (patch) { var n = Object.assign({}, st.tech); n[t.code] = patch; self.setState({ tech: n }); };
+      return { code: t.code, name: t.name, priceLabel: fmt(t.price) + t.unit, qty: q, on: on, sub: on ? fmt(sub) : '—', weight: on ? '700' : '400', bg: on ? '#FBF7FB' : '#FFFFFF',
+        toggle: function () { set([!on, q]); }, setQty: function (e) { set([on, Math.max(0, parseInt(e.target.value, 10) || 0)]); } };
+    });
+    total += techAmt;
+    var CAT = [
+      { title: 'APD 透析液（Vantive）', note: '金額為每袋價格', items: [
+        ['EPD225', '2.5L Dianeal（1.5%）', 198], ['EPD325', '2.5L Dianeal（2.5%）', 198],
+        ['EPD250', '5.0L Dianeal（1.5%）', 278], ['EPD350', '5.0L Dianeal（2.5%）', 278], ['EPD450', '5.0L Dianeal（4.25%）', 278],
+        ['ELC225', '＊2.5L Dianeal（1.5%）', 198], ['ELC325', '＊2.5L Dianeal（2.5%）', 198],
+        ['ELC250', '＊5.0L Dianeal（1.5%）', 278], ['ELC350', '＊5.0L Dianeal（2.5%）', 278], ['ELC450', '＊5.0L Dianeal（4.25%）', 278],
+        ['EPD7520', 'Extraneal（7.5% 單袋）', 374] ] },
+      { title: '其他', note: '其他特殊品項', items: [['OT01', '[其他品項]', 0]] }
+    ];
+    var setQty = function (code, d) { var q = Object.assign({}, st.qty); q[code] = Math.max(0, (q[code] || 0) + d); self.setState({ qty: q }); };
+    var cur = CAT[st.cat];
+    var items = cur.items.map(function (x) {
+      var q = st.qty[x[0]] || 0;
+      return { code: x[0], name: x[1], price: x[2] ? fmt(x[2]) : '[單價]', qty: q, sub: x[2] ? fmt(x[2] * q) : '—', subWeight: q ? '700' : '400', bg: q ? '#FBF7FB' : '#FFFFFF',
+        inc: function () { setQty(x[0], 1); }, dec: function () { setQty(x[0], -1); } };
+    });
+    CAT.forEach(function (c) { c.items.forEach(function (x) { var q = st.qty[x[0]] || 0; if (!q) return; var a = x[2] * q; total += a;
+      summary.push({ code: x[0], name: x[1], tag: '', price: x[2] ? fmt(x[2]) : '[單價]', qty: q, amt: x[2] ? fmt(a) : '—' }); }); });
+    var H = [
+      { title: '[58011AC] APD 以天計價處置費', created: '115年11月18日 14:10', sent: '尚未送出', status: '編輯中', tagBg: '#FEF3C7', tagFg: '#7C2D12' },
+      { title: '[58011AC] APD 以天計價處置費', created: '115年10月21日 10:05', sent: '送出於：115年10月21日 10:12', status: '已送出', tagBg: '#D7EFEF', tagFg: '#0B5E66' },
+      { title: '[58026C] 腹膜透析居家訪視', created: '115年11月13日 16:20', sent: '送出於：115年11月13日 16:31', status: '已送出', tagBg: '#D7EFEF', tagFg: '#0B5E66' }
+    ];
+    var history = H.map(function (h, i) { return Object.assign({}, h, { bg: st.hist === i ? '#F7F0F7' : '#FFFFFF', pick: function () { self.setState({ hist: i }); } }); });
+    return {
+      brand: brand, techRows: techRows, history: history, items: items, summary: summary,
+      views: ['編輯', '總覽'].map(function (l, i) { var on = st.view === i; return { label: l, sel: on ? 'true' : 'false', bg: on ? brand : '#EEF2F5', fg: on ? '#FFFFFF' : '#334E68', weight: on ? '700' : '400', pick: function () { self.setState({ view: i }); } }; }),
+      cats: ['透析液', '其他'].map(function (l, i) { var on = st.cat === i; return { label: l, sel: on ? 'true' : 'false', fg: on ? brand : '#334E68', weight: on ? '700' : '400', bar: on ? brand : 'transparent', pick: function () { self.setState({ cat: i }); } }; }),
+      catTitle: cur.title, catNote: cur.note, isEdit: st.view === 0,
+      techSub: fmt(techAmt), total: fmt(total)
+    };
+  }
+
+  renderVals() {
+    var v = this._dcRv() || {};
+    var self = this, t = (this.state && this.state.dcToast) || '';
+    var M = {"上一位病人": "示範版只有一位病人；正式系統會切換到上一位病人", "下一位病人": "示範版只有一位病人；正式系統會切換到下一位病人", "存檔": "已存檔（示範版不會保留資料）", "儲存": "已儲存（示範版不會保留資料）", "刪除": "正式系統會先跳出確認，再刪除這筆資料", "刪除這筆換管紀錄": "正式系統會先跳出確認，再刪除這筆換管紀錄", "清空": "已清空表單（示範）", "提交": "已提交（示範）", "送出批價": "已送出批價（示範）", "取消": "已取消本次批價（示範）", "＋ 新增批價": "已新增一筆空白批價（示範）", "－ 進入刪除模式": "刪除模式：正式系統可勾選要刪除的批價項目", "從歷史批價匯入": "正式系統會帶入上一次的批價項目", "新增": "已新增一筆空白紀錄（示範）", "編輯": "已進入編輯（示範）", "加入交班": "已加入特殊交班清單（示範）", "查詢": "查詢完成（示範資料）", "開立檢驗": "正式系統會開啟檢驗開單畫面", "列印總表": "正式系統會產生列印用總表", "衛教單張": "正式系統會開啟衛教單張列印", "新增評估": "已新增一筆評估（示範）", "帶入": "已帶入此版本醫囑（示範）", "送出交班": "已送出交班（示範）", "匯入 APD 機器紀錄": "正式系統會讀取 APD 機器資料", "＋ 新增紀錄": "已新增一筆居家紀錄（示範）", "新處方": "已建立一張空白新處方（示範）", "＋ 新增聯絡人": "已新增一位聯絡人（示範）", "＋ 新增指導": "已新增一筆護理指導（示範）", "＋ 新增事件": "已新增一筆事件（示範）", "上傳照片": "正式系統會開啟拍照／上傳照片", "刪除照片": "正式系統會先確認再刪除照片", "更新列表": "列表已更新", "新增公告": "已開啟一則空白公告（示範）", "進入刪除模式": "刪除模式：正式系統可勾選要刪除的公告", "收合清單": "正式系統可收合左側公告清單", "編號清單": "「編號清單」：文字編輯器將於正式系統提供", "底線": "「底線」：文字編輯器將於正式系統提供", "附加檔案": "「附加檔案」：文字編輯器將於正式系統提供", "復原": "「復原」：文字編輯器將於正式系統提供", "螢光標記": "「螢光標記」：文字編輯器將於正式系統提供", "項目符號清單": "「項目符號清單」：文字編輯器將於正式系統提供", "文字顏色": "「文字顏色」：文字編輯器將於正式系統提供", "插入連結": "「插入連結」：文字編輯器將於正式系統提供", "插入圖片": "「插入圖片」：文字編輯器將於正式系統提供", "粗體": "「粗體」：文字編輯器將於正式系統提供", "斜體": "「斜體」：文字編輯器將於正式系統提供", "重做": "「重做」：文字編輯器將於正式系統提供", "插入表格": "「插入表格」：文字編輯器將於正式系統提供"};
+    v.dcToast = t;
+    v.dcHasToast = !!t;
+    v.dcAct = function (e) {
+      var el = e && e.currentTarget, a = el && el.getAttribute ? (el.getAttribute('data-act') || '') : '';
+      self.setState({ dcToast: M[a] || ('「' + a + '」將於正式系統串接院內資料') });
+      clearTimeout(self._dcT);
+      self._dcT = setTimeout(function () { self.setState({ dcToast: '' }); }, 2600);
+    };
+    return v;
+  }
+}
+DC.mount(Component, {"brand": "#7A3E78"});
+</script>
+</body>
+</html>
