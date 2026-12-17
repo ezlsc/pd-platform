@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
 <style>
 body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;color:#1F2933}
-a{color:#5B2558}a:hover{color:#3B1C3A}
+a{color:#0A2E48}a:hover{color:#082338}
 </style>
 </head>
 <body>
@@ -18,10 +18,10 @@ a{color:#5B2558}a:hover{color:#3B1C3A}
 
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<h1 style="margin: 0; font-size: 30px; color: #3B1C3A">腹膜透析回診流程圖</h1>
+<h1 style="margin: 0; font-size: 30px; color: #082338">腹膜透析回診流程圖</h1>
 <p style="margin: 0; font-size: 15px; color: #52606D">病人回診當天由抽血開始，依序完成 7 個步驟；每一步下方標示負責人員與平台上對應的作業頁面</p>
 </div>
-<a href="Main.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid #7A3E78; border-radius: 20px; color: #7A3E78; font-size: 15px; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>回首頁</a>
+<a href="Main.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid #0E3B5C; border-radius: 20px; color: #0E3B5C; font-size: 15px; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>回首頁</a>
 </div>
 
 <ol style="list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch">
@@ -48,8 +48,8 @@ a{color:#5B2558}a:hover{color:#3B1C3A}
 
 <div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: #334E68">
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #E8F3F8; border: 2px solid #7FB3C8"></span>檢驗</span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #F5EFF6; border: 2px solid #B98AB7"></span>護理師作業</span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #7A3E78"></span>醫師看診</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #EEF4F9; border: 2px solid #7FA3C3"></span>護理師作業</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #0E3B5C"></span>醫師看診</span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #FBEFF2; border: 2px solid #D99AAE"></span>批價領藥</span>
 </div>
 
@@ -61,8 +61,8 @@ class Component extends DCLogic {
   renderVals() {
     var C = {
       lab: { bg: '#E8F3F8', fg: '#0B4A52', border: '#7FB3C8', numBg: '#0B4A52', numFg: '#FFFFFF' },
-      rn: { bg: '#F5EFF6', fg: '#3B1C3A', border: '#B98AB7', numBg: '#7A3E78', numFg: '#FFFFFF' },
-      md: { bg: '#7A3E78', fg: '#FFFFFF', border: '#7A3E78', numBg: '#FFFFFF', numFg: '#7A3E78' },
+      rn: { bg: '#EEF4F9', fg: '#082338', border: '#7FA3C3', numBg: '#0E3B5C', numFg: '#FFFFFF' },
+      md: { bg: '#0E3B5C', fg: '#FFFFFF', border: '#0E3B5C', numBg: '#FFFFFF', numFg: '#0E3B5C' },
       bill: { bg: '#FBEFF2', fg: '#7F1D3A', border: '#D99AAE', numBg: '#7F1D3A', numFg: '#FFFFFF' }
     };
     var S = [

@@ -85,13 +85,13 @@ button,input,select{font-family:inherit}
 <a href="PET.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">腹膜功能評估（PET）</a>
 <a href="Adequacy.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">24 小時透析量評估</a>
 <span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">醫療批價</span>
-<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #5B2558; font-weight: 700; background: #F1E4F0; text-decoration: none">批價作業</a>
+<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #0A2E48; font-weight: 700; background: #E1ECF5; text-decoration: none">批價作業</a>
 </aside>
 
 <main style="flex: 999 1 900px; min-width: 0; box-sizing: border-box; padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 14px">
 
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; border-bottom: 2px solid {{brand}}">
-<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px"><h1 style="margin: 0; font-size: 24px; color: #3B1C3A">批價作業</h1><nav aria-label="批價類別" style="display: flex; flex-wrap: wrap; background: #EEF2F5; border-radius: 6px; padding: 3px"><a href="Billing.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">CAPD</a><a href="BillingAPD.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">APD</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; background: {{brand}}; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none">一般醫材</a><a href="BillingSelf.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">自費品項</a><a href="BillingSDM.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">SDM</a></nav></div>
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px"><h1 style="margin: 0; font-size: 24px; color: #082338">批價作業</h1><nav aria-label="批價類別" style="display: flex; flex-wrap: wrap; background: #EEF2F5; border-radius: 6px; padding: 3px"><a href="Billing.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">CAPD</a><a href="BillingAPD.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">APD</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; background: {{brand}}; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none">一般醫材</a><a href="BillingSelf.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">自費品項</a><a href="BillingSDM.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 4px; color: #334E68; font-size: 14px; text-decoration: none">SDM</a></nav></div>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
@@ -182,7 +182,7 @@ button,input,select{font-family:inherit}
 </tbody>
 </table>
 <p data-dc-if="{{empty}}" style="margin: 0; padding: 16px; text-align: center; color: #52606D; font-size: 14px">尚未選擇醫材</p>
-<div style="padding: 12px 16px; display: flex; justify-content: flex-end; gap: 24px; font-size: 15px; background: #FBF7FB"><span>品項 <b>{{count}}</b> 項</span><span>合計：<b style="font-size: 20px; font-variant-numeric: tabular-nums">{{total}}</b> 元</span></div>
+<div style="padding: 12px 16px; display: flex; justify-content: flex-end; gap: 24px; font-size: 15px; background: #F6F9FC"><span>品項 <b>{{count}}</b> 項</span><span>合計：<b style="font-size: 20px; font-variant-numeric: tabular-nums">{{total}}</b> 元</span></div>
 </section>
 <span style="font-size: 13px; color: #52606D">代號、品名與單價取自一般醫材價目表；價格請以院內最新公告為準。</span>
 
@@ -199,7 +199,7 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { use: '換管', cat: '全部', q: '', hist: 0, qty: { J300418: 1, W090618: 1 } }; }
   _dcRv() {
     var self = this, st = this.state;
-    var brand = this.props.brand ?? '#7A3E78';
+    var brand = this.props.brand ?? '#0E3B5C';
     var fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
     var L = [
       ['W090618', '護理包', 263, '護理耗材', true],
@@ -214,10 +214,10 @@ class Component extends DCLogic {
     var setQty = function (code, d) { var q = Object.assign({}, st.qty); q[code] = Math.max(0, (q[code] || 0) + d); self.setState({ qty: q }); };
     var kw = st.q.trim().toLowerCase();
     var shown = L.filter(function (x) { return (st.cat === '全部' || x[3] === st.cat) && (!kw || (x[0] + x[1]).toLowerCase().indexOf(kw) >= 0); });
-    var items = shown.map(function (x) { var q = st.qty[x[0]] || 0; return { code: x[0], name: x[1], price: fmt(x[2]), cat: x[3], fav: x[4], qty: q, sub: q ? fmt(x[2] * q) : '—', subWeight: q ? '700' : '400', bg: q ? '#FBF7FB' : '#FFFFFF', inc: function () { setQty(x[0], 1); }, dec: function () { setQty(x[0], -1); } }; });
+    var items = shown.map(function (x) { var q = st.qty[x[0]] || 0; return { code: x[0], name: x[1], price: fmt(x[2]), cat: x[3], fav: x[4], qty: q, sub: q ? fmt(x[2] * q) : '—', subWeight: q ? '700' : '400', bg: q ? '#F6F9FC' : '#FFFFFF', inc: function () { setQty(x[0], 1); }, dec: function () { setQty(x[0], -1); } }; });
     var summary = [], total = 0;
     L.forEach(function (x) { var q = st.qty[x[0]] || 0; if (!q) return; total += x[2] * q; summary.push({ code: x[0], name: x[1], price: fmt(x[2]), qty: q, amt: fmt(x[2] * q) }); });
-    var filters = ['全部', '導管類', '轉接管類', 'APD 耗材', '護理耗材'].map(function (c) { var on = st.cat === c; return { label: c, bg: on ? '#F1E4F0' : '#FFFFFF', fg: on ? '#5B2558' : '#334E68', border: on ? brand : '#BCCCDC', weight: on ? '700' : '400', pick: function () { self.setState({ cat: c }); } }; });
+    var filters = ['全部', '導管類', '轉接管類', 'APD 耗材', '護理耗材'].map(function (c) { var on = st.cat === c; return { label: c, bg: on ? '#E1ECF5' : '#FFFFFF', fg: on ? '#0A2E48' : '#334E68', border: on ? brand : '#BCCCDC', weight: on ? '700' : '400', pick: function () { self.setState({ cat: c }); } }; });
     var S = [
       { label: '換管組合', use: '換管', q: { J300418: 1, W090618: 1 } },
       { label: '植管組合', use: '植管', q: { J300301: 1, UD89001: 1, U030012: 1, W090618: 1 } },
@@ -231,7 +231,7 @@ class Component extends DCLogic {
       { title: '一般醫材・換管', created: '115年05月20日 10:15', sent: '送出於：115年05月20日 10:22', status: '已送出', tagBg: '#D7EFEF', tagFg: '#0B5E66' },
       { title: '一般醫材・植管', created: '112年02月10日 15:40', sent: '送出於：112年02月10日 16:02', status: '已送出', tagBg: '#D7EFEF', tagFg: '#0B5E66' }
     ];
-    var history = H.map(function (h, i) { return Object.assign({}, h, { bg: st.hist === i ? '#F7F0F7' : '#FFFFFF', pick: function () { self.setState({ hist: i }); } }); });
+    var history = H.map(function (h, i) { return Object.assign({}, h, { bg: st.hist === i ? '#F0F5FA' : '#FFFFFF', pick: function () { self.setState({ hist: i }); } }); });
     return { brand: brand, history: history, items: items, summary: summary, filters: filters, sets: sets, uses: uses, q: st.q,
       noMatch: items.length === 0, empty: summary.length === 0, count: summary.length, total: fmt(total),
       setQ: function (e) { self.setState({ q: e.target.value }); }, setUse: function (e) { self.setState({ use: e.target.value }); },
@@ -253,7 +253,7 @@ class Component extends DCLogic {
     return v;
   }
 }
-DC.mount(Component, {"brand": "#7A3E78"});
+DC.mount(Component, {"brand": "#0E3B5C"});
 </script>
 </body>
 </html>

@@ -74,7 +74,7 @@ button,input,select,textarea{font-family:inherit}
 <a href="DoctorNote.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">醫師記錄</a>
 <span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">檢驗檢查查詢</span>
 <a href="Labs.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">血液血清檢驗</a>
-<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #5B2558; font-weight: 700; background: #F1E4F0; text-decoration: none">特殊檢查報告</a>
+<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #0A2E48; font-weight: 700; background: #E1ECF5; text-decoration: none">特殊檢查報告</a>
 <a href="Surveillance.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">感染途徑監控</a>
 <span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">透析品質評估</span>
 <a href="Quality.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">護理計畫</a>
@@ -89,7 +89,7 @@ button,input,select,textarea{font-family:inherit}
 <main style="flex: 999 1 900px; min-width: 0; box-sizing: border-box; padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 14px">
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 6px; border-bottom: 2px solid {{brand}}">
-<h1 style="margin: 0; font-size: 24px; color: #3B1C3A">特殊檢查報告</h1>
+<h1 style="margin: 0; font-size: 24px; color: #082338">特殊檢查報告</h1>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
 <div role="group" aria-label="查詢期間" style="display: flex; background: #EEF2F5; border-radius: 6px; padding: 3px">
 <button data-dc-for="{{periods}}" data-dc-as="p" type="button" onclick="{{p.pick}}" style="min-height: 36px; padding: 0 14px; border: 0; border-radius: 4px; font-size: 14px; cursor: pointer; background: {{p.bg}}; color: {{p.fg}}; font-weight: {{p.weight}}">{{p.label}}</button>
@@ -164,7 +164,7 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { months: 6, cat: '全部', sel: 0, ok: { 2: true, 3: true, 5: true, 6: true, 7: true, 8: true } }; }
   _dcRv() {
     var self = this, st = this.state;
-    var brand = this.props.brand ?? '#7A3E78';
+    var brand = this.props.brand ?? '#0E3B5C';
     var R = [
       { m: 0, src: '花蓮', cat: '放射', date: '115/11/05', name: 'KUB', dev: 'DX', ord: '吳醫師', rep: '[放射科醫師]', pacs: true,
         f: 'Peritoneal dialysis catheter in place.\\nCatheter tip projects over the pelvic cavity.\\nNo dilated bowel loops.', imp: 'PD catheter tip in pelvis. No evidence of catheter migration.' },
@@ -193,18 +193,18 @@ class Component extends DCLogic {
       var ok = isOk(r.i), on = st.sel === r.i;
       return { src: r.src, cat: r.cat, date: r.date, name: r.name, dev: r.dev, ord: r.ord, rep: r.rep, pacs: r.pacs, pending: !ok,
         ok: ok ? 'true' : 'false', ckBg: ok ? '#E6F0F3' : '#FFFFFF', ckFg: ok ? '#0B5E66' : '#BCCCDC', ckBorder: ok ? '#9AC4CC' : '#BCCCDC',
-        bg: on ? '#F7F0F7' : (ok ? '#FFFFFF' : '#FFF8EE'), mark: on ? brand : 'transparent', weight: on ? '700' : '500',
+        bg: on ? '#F0F5FA' : (ok ? '#FFFFFF' : '#FFF8EE'), mark: on ? brand : 'transparent', weight: on ? '700' : '500',
         toggle: toggle(r.i), pick: function () { self.setState({ sel: r.i }); } };
     });
     var pend = inRange.filter(function (r) { return !isOk(r.i); });
     var counts = {}; pend.forEach(function (r) { counts[r.name] = (counts[r.name] || 0) + 1; });
     var pendingNames = Object.keys(counts).map(function (k) { return k + '（' + counts[k] + ' 筆）'; }).join('、');
     var cats = ['全部', '放射', '特殊檢查', '骨密度'];
-    var filters = cats.map(function (c) { var on = st.cat === c; var n = inRange.filter(function (r) { return c === '全部' || r.cat === c; }).length; return { label: c, n: n, bg: on ? '#F1E4F0' : '#FFFFFF', fg: on ? '#5B2558' : '#334E68', border: on ? brand : '#BCCCDC', weight: on ? '700' : '400', pick: function () { self.setState({ cat: c }); } }; });
+    var filters = cats.map(function (c) { var on = st.cat === c; var n = inRange.filter(function (r) { return c === '全部' || r.cat === c; }).length; return { label: c, n: n, bg: on ? '#E1ECF5' : '#FFFFFF', fg: on ? '#0A2E48' : '#334E68', border: on ? brand : '#BCCCDC', weight: on ? '700' : '400', pick: function () { self.setState({ cat: c }); } }; });
     var c = R[st.sel], cok = isOk(st.sel);
     var cur = { name: c.name, date: c.date, cat: c.cat, ord: c.ord, rep: c.rep, findings: c.f.replace(/\\n/g, '\n'), imp: c.imp,
       okText: cok ? '✓ 醫師已確認' : '● 醫師尚未確認', okColor: cok ? '#0B5E66' : '#B45309', btn: cok ? '取消確認' : '確認報告', toggle: toggle(st.sel) };
-    var periods = [['半年內', 6], ['一年內', 12], ['全部', 99]].map(function (p) { var on = st.months === p[1]; return { label: p[0], bg: on ? '#E3D3E2' : 'transparent', fg: on ? '#3B1C3A' : '#334E68', weight: on ? '700' : '400', pick: function () { self.setState({ months: p[1] }); } }; });
+    var periods = [['半年內', 6], ['一年內', 12], ['全部', 99]].map(function (p) { var on = st.months === p[1]; return { label: p[0], bg: on ? '#CDDDEA' : 'transparent', fg: on ? '#082338' : '#334E68', weight: on ? '700' : '400', pick: function () { self.setState({ months: p[1] }); } }; });
     var rangeLabel = st.months === 6 ? '115年06月～115年11月' : st.months === 12 ? '114年12月～115年11月' : '全部紀錄';
     return { brand: brand, rows: rows, filters: filters, periods: periods, rangeLabel: rangeLabel, cur: cur,
       hasPending: pend.length > 0, pendingCount: pend.length, pendingNames: pendingNames };
@@ -225,7 +225,7 @@ class Component extends DCLogic {
     return v;
   }
 }
-DC.mount(Component, {"brand": "#7A3E78"});
+DC.mount(Component, {"brand": "#0E3B5C"});
 </script>
 </body>
 </html>

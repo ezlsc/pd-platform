@@ -103,8 +103,8 @@ button,input,select,textarea{font-family:inherit}
 </div>
 </section>
 
-<section style="background: #FFFFFF; border: 1px solid #E2D3E5; border-radius: 8px; overflow: hidden; flex: 2 1 300px; min-width: 0">
-<h2 style="margin: 0; padding: 10px 16px; background: #F5EFF6; color: #3B1C3A; font-size: 16px">傷口評估</h2>
+<section style="background: #FFFFFF; border: 1px solid #CBDCEA; border-radius: 8px; overflow: hidden; flex: 2 1 300px; min-width: 0">
+<h2 style="margin: 0; padding: 10px 16px; background: #EEF4F9; color: #082338; font-size: 16px">傷口評估</h2>
 <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px">
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">導管出口<select style="min-height: 40px; padding: 0 8px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #1F2933"><option>乾淨</option><option>發紅</option><option>結痂</option><option>有分泌物</option></select></label>
@@ -171,8 +171,8 @@ button,input,select,textarea{font-family:inherit}
 </div>
 </section>
 
-<section style="background: #FFFFFF; border: 1px solid #E2D3E5; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; flex: 3 1 360px; min-width: 0">
-<div style="padding: 6px 8px 6px 16px; background: #F5EFF6; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; color: #3B1C3A; font-size: 16px">特殊交班</h2><button type="button" style="min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: {{brand}}; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer" onclick="{{dcAct}}" data-act="送出交班">送出交班</button></div>
+<section style="background: #FFFFFF; border: 1px solid #CBDCEA; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; flex: 3 1 360px; min-width: 0">
+<div style="padding: 6px 8px 6px 16px; background: #EEF4F9; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; color: #082338; font-size: 16px">特殊交班</h2><button type="button" style="min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: {{brand}}; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer" onclick="{{dcAct}}" data-act="送出交班">送出交班</button></div>
 <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1">
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">交班內容<textarea rows="5" style="box-sizing: border-box; padding: 8px 10px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; color: #1F2933; resize: vertical">體重較乾體重增加 1.1 kg、眼瞼水腫，已衛教限水限鹽；下週回診追蹤體重與血壓。</textarea></label>
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -270,7 +270,7 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { active: '臨床護理評估', date: 0 }; }
   _dcRv() {
     var self = this;
-    var brand = this.props.brand ?? '#7A3E78';
+    var brand = this.props.brand ?? '#0E3B5C';
     var groups = [
       { title: '腹膜透析護理作業', items: [['臨床護理評估', '#'], ['護理紀錄', 'NursingNote.html'], ['衛教寶典', 'Education.html'], ['透析處方', 'Prescription.html'], ['EPO、鐵劑', 'Anemia.html'], ['植管紀錄', 'Catheter.html'], ['特殊交班', 'Handover.html'], ['病患異動／要事記錄', 'Events.html'], ['個人資料', 'Profile.html'], ['訪視紀錄', 'Visit.html']] },
       { title: '醫師看診', items: [['醫師記錄', 'DoctorNote.html']] },
@@ -281,7 +281,7 @@ class Component extends DCLogic {
     var menu = groups.map(function (g) {
       return { title: g.title, items: g.items.map(function (it) {
         var on = it[1] === '#';
-        return { label: it[0], href: it[1], cur: on ? 'page' : 'false', bg: on ? '#F1E4F0' : 'transparent', fg: on ? '#5B2558' : '#1F2933', weight: on ? '700' : '400' };
+        return { label: it[0], href: it[1], cur: on ? 'page' : 'false', bg: on ? '#E1ECF5' : 'transparent', fg: on ? '#0A2E48' : '#1F2933', weight: on ? '700' : '400' };
       }) };
     });
     var dates = ['115/11/05', '115/10/01', '115/09/01', '115/08/04', '115/07/02', '115/06/09', '115/05/05', '115/04/02', '115/03/03', '115/02/03', '115/01/06', '114/12/02'];
@@ -375,7 +375,7 @@ class Component extends DCLogic {
     return v;
   }
 }
-DC.mount(Component, {"brand": "#7A3E78"});
+DC.mount(Component, {"brand": "#0E3B5C"});
 </script>
 </body>
 </html>

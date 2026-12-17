@@ -61,7 +61,7 @@ button,input,select{font-family:inherit}
 <a href="Prescription.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">透析處方</a>
 <a href="Anemia.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">EPO、鐵劑</a>
 <a href="Catheter.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">植管紀錄</a>
-<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #5B2558; font-weight: 700; background: #F1E4F0; text-decoration: none">特殊交班</a>
+<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #0A2E48; font-weight: 700; background: #E1ECF5; text-decoration: none">特殊交班</a>
 <a href="Events.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">病患異動／要事記錄</a>
 <a href="Profile.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">個人資料</a>
 <a href="Visit.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">訪視紀錄</a>
@@ -84,7 +84,7 @@ button,input,select{font-family:inherit}
 <main style="flex: 999 1 900px; min-width: 0; box-sizing: border-box; padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 16px">
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-<h1 style="margin: 0; font-size: 24px; color: #3B1C3A; display: flex; align-items: center; gap: 10px">特殊交班清單<span style="padding: 1px 10px; border-radius: 10px; background: #FEF3C7; color: #92400E; font-size: 13px; font-weight: 700">{{openCount}} 項待處理</span></h1>
+<h1 style="margin: 0; font-size: 24px; color: #082338; display: flex; align-items: center; gap: 10px">特殊交班清單<span style="padding: 1px 10px; border-radius: 10px; background: #FEF3C7; color: #92400E; font-size: 13px; font-weight: 700">{{openCount}} 項待處理</span></h1>
 <span style="font-size: 13px; color: #52606D">按 ✓ 完成後移到下方「完成事項」</span>
 </div>
 
@@ -184,8 +184,8 @@ class Component extends DCLogic {
   }
   _dcRv() {
     var self = this, st = this.state;
-    var brand = this.props.brand ?? '#7A3E78';
-    var CATS = { '追蹤事項': ['#FCD34D', '#78350F'], '感染追蹤': ['#FDE2E2', '#991B1B'], '檢查': ['#DBEAFE', '#1E3A8A'], '換管': ['#F1E4F0', '#5B2558'], '衛教': ['#DCFCE7', '#14532D'], '藥物': ['#BFE3F2', '#0B4A52'], '訪視': ['#E0E7FF', '#3730A3'], '其他': ['#E5E7EB', '#374151'] };
+    var brand = this.props.brand ?? '#0E3B5C';
+    var CATS = { '追蹤事項': ['#FCD34D', '#78350F'], '感染追蹤': ['#FDE2E2', '#991B1B'], '檢查': ['#DBEAFE', '#1E3A8A'], '換管': ['#E1ECF5', '#0A2E48'], '衛教': ['#DCFCE7', '#14532D'], '藥物': ['#BFE3F2', '#0B4A52'], '訪視': ['#E0E7FF', '#3730A3'], '其他': ['#E5E7EB', '#374151'] };
     var names = Object.keys(CATS);
     var toNum = function (d) { var p = d.split('/'); return (+p[0]) * 10000 + (+p[1]) * 100 + (+p[2]); };
     var deco = function (r) {
@@ -243,7 +243,7 @@ class Component extends DCLogic {
     return v;
   }
 }
-DC.mount(Component, {"brand": "#7A3E78"});
+DC.mount(Component, {"brand": "#0E3B5C"});
 </script>
 </body>
 </html>

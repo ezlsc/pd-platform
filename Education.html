@@ -57,7 +57,7 @@ button,input,select{font-family:inherit}
 <span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">腹膜透析護理作業</span>
 <a href="Patient.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">臨床護理評估</a>
 <a href="NursingNote.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">護理紀錄</a>
-<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #5B2558; font-weight: 700; background: #F1E4F0; text-decoration: none">衛教寶典</a>
+<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #0A2E48; font-weight: 700; background: #E1ECF5; text-decoration: none">衛教寶典</a>
 <a href="Prescription.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">透析處方</a>
 <a href="Anemia.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">EPO、鐵劑</a>
 <a href="Catheter.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">植管紀錄</a>
@@ -106,14 +106,14 @@ button,input,select{font-family:inherit}
 <div style="display: flex; flex-direction: column; gap: 2px; padding: 6px 12px; border-radius: 8px; background: {{cSumBg}}; color: {{cSumFg}}"><span style="font-size: 12px">總分</span><span style="font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums">{{cScore}}<span style="font-size: 14px; font-weight: 400"> / 47</span></span><span style="font-size: 13px; font-weight: 700">需再指導 {{cNeed}} 項</span></div>
 </section>
 
-<div role="note" style="padding: 10px 14px; border-radius: 8px; background: #F5EFF6; border: 1px solid #E2D3E5; font-size: 14px; color: #3B1C3A; line-height: 1.7"><b>使用說明</b><br>1. 新收案病患一個月內評估一次。<br>2. 總分 47 分，依情況，必要時需再評估一次。<br>3. 勾選「經評值後，需再指導的內容」，每勾一項扣 1 分。</div>
+<div role="note" style="padding: 10px 14px; border-radius: 8px; background: #EEF4F9; border: 1px solid #CBDCEA; font-size: 14px; color: #082338; line-height: 1.7"><b>使用說明</b><br>1. 新收案病患一個月內評估一次。<br>2. 總分 47 分，依情況，必要時需再評估一次。<br>3. 勾選「經評值後，需再指導的內容」，每勾一項扣 1 分。</div>
 
 <section style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; overflow: hidden">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; border-bottom: 1px solid #D9E2E8"><h2 style="margin: 0; font-size: 18px">課程項目</h2><button type="button" onclick="{{cClear}}" style="min-height: 36px; padding: 0 12px; border: 1px solid #BCCCDC; border-radius: 6px; background: #FFFFFF; color: #334E68; font-size: 14px; cursor: pointer">清除勾選</button></div>
 <table style="width: 100%; border-collapse: collapse; font-size: 15px">
 <thead><tr style="background: #F8FAFB; color: #334E68; font-size: 13px; text-align: left"><th scope="col" style="padding: 9px 12px; border-bottom: 1px solid #D9E2E8; width: 96px">需再指導</th><th scope="col" style="padding: 9px 12px; border-bottom: 1px solid #D9E2E8; width: 180px">項目</th><th scope="col" style="padding: 9px 12px; border-bottom: 1px solid #D9E2E8">經評值後，需再指導的內容</th></tr></thead>
 <tbody data-dc-for="{{cGroups}}" data-dc-as="g">
-<tr style="background: #F5EFF6"><th scope="rowgroup" colspan="3" style="padding: 6px 12px; text-align: left; font-size: 14px; color: #3B1C3A; border-bottom: 1px solid #E2D3E5">{{g.title}}<span style="margin-left: 8px; font-size: 12px; font-weight: 400; color: #52606D">{{g.n}} 項{{g.needTxt}}</span></th></tr>
+<tr style="background: #EEF4F9"><th scope="rowgroup" colspan="3" style="padding: 6px 12px; text-align: left; font-size: 14px; color: #082338; border-bottom: 1px solid #CBDCEA">{{g.title}}<span style="margin-left: 8px; font-size: 12px; font-weight: 400; color: #52606D">{{g.n}} 項{{g.needTxt}}</span></th></tr>
 <tr data-dc-for="{{g.items}}" data-dc-as="i" style="background: {{i.bg}}">
 <td style="padding: 4px 12px; border-bottom: 1px solid #EEF2F5"><label style="display: flex; align-items: center; justify-content: center; min-height: 36px; cursor: pointer"><input type="checkbox" aria-label="{{i.label}}需再指導" checked="{{i.on}}" onchange="{{i.toggle}}" style="width: 20px; height: 20px; accent-color: #B45309"></label></td>
 <td style="padding: 4px 12px; border-bottom: 1px solid #EEF2F5; color: #52606D; font-size: 14px">{{g.title}}</td>
@@ -201,7 +201,7 @@ class Component extends DCLogic {
   }
   _dcRv() {
     var self = this, st = this.state;
-    var brand = this.props.brand ?? '#7A3E78';
+    var brand = this.props.brand ?? '#0E3B5C';
 
     var TABS = ['腹膜透析課程', '換液技術評估', '換藥技術評估'];
     var tabs = TABS.map(function (l, i) { var on = st.tab === i; return { label: l, sel: on ? 'true' : 'false', bg: on ? brand : '#F0F4F8', fg: on ? '#FFFFFF' : '#334E68', weight: on ? '700' : '400', href: i === 1 ? 'ExchangeEval.html' : (i === 2 ? 'DressingEval.html' : '#'), pick: function () { if (i === 0) self.setState({ tab: 0 }); } }; });
@@ -229,7 +229,7 @@ class Component extends DCLogic {
     var pass = okN === steps.length && steps.length > 0;
     var verdict = doneN < steps.length ? '評估中（' + doneN + '/' + steps.length + '）' : (pass ? '通過' : '需再指導');
     var resultOf = function (e) { var ok = e.res.filter(function (x) { return x === 'ok'; }).length; return ok === e.res.length ? '通過' : '需再指導'; };
-    var hist = list.map(function (e, i) { var on = st.sel[k] === i, r = resultOf(e); return { date: e.date, who: e.who + '・' + e.how, result: r, bg: on ? '#F1E4F0' : '#FFFFFF', fg: on ? '#5B2558' : '#1F2933', pbg: r === '通過' ? '#DCFCE7' : '#FEF3C7', pfg: r === '通過' ? '#14532D' : '#78350F', pick: function () { var a = st.sel.slice(); a[k] = i; self.setState({ sel: a }); } }; });
+    var hist = list.map(function (e, i) { var on = st.sel[k] === i, r = resultOf(e); return { date: e.date, who: e.who + '・' + e.how, result: r, bg: on ? '#E1ECF5' : '#FFFFFF', fg: on ? '#0A2E48' : '#1F2933', pbg: r === '通過' ? '#DCFCE7' : '#FEF3C7', pfg: r === '通過' ? '#14532D' : '#78350F', pick: function () { var a = st.sel.slice(); a[k] = i; self.setState({ sel: a }); } }; });
     var setE = function (f) { return function (e) { var p = {}; p[f] = e.target.value; upd(p); }; };
 
     var COURSE = [
@@ -259,8 +259,8 @@ class Component extends DCLogic {
             toggle: function () { var a = c.need.slice(), j = a.indexOf(k); if (j >= 0) a.splice(j, 1); else a.push(k); cUpd({ need: a }); } }; }) };
     });
     var cNeed = c.need.length, cScore = 47 - cNeed;
-    var cHist = st.courses.map(function (e, i) { var on = st.cSel === i; return { date: e.date, reason: e.reason || '未填', by: e.by, score: 47 - e.need.length, bg: on ? '#F1E4F0' : '#FFFFFF', fg: on ? '#5B2558' : '#1F2933', pick: function () { self.setState({ cSel: i }); } }; });
-    var CC = { '換液技術': '#7A3E78', '出口處照護': '#B45309', '腹膜炎預防': '#B91C1C', '飲食營養': '#15803D', '水分控制': '#1D4ED8', '藥物': '#0B5E66', 'APD 機器': '#4338CA', '居家生活': '#52606D' };
+    var cHist = st.courses.map(function (e, i) { var on = st.cSel === i; return { date: e.date, reason: e.reason || '未填', by: e.by, score: 47 - e.need.length, bg: on ? '#E1ECF5' : '#FFFFFF', fg: on ? '#0A2E48' : '#1F2933', pick: function () { self.setState({ cSel: i }); } }; });
+    var CC = { '換液技術': '#0E3B5C', '出口處照護': '#B45309', '腹膜炎預防': '#B91C1C', '飲食營養': '#15803D', '水分控制': '#1D4ED8', '藥物': '#0B5E66', 'APD 機器': '#4338CA', '居家生活': '#52606D' };
     var LIB = [
       ['換液技術', 'CAPD 換液步驟（雙連袋）', '洗手、戴口罩、接管、引流、灌入、分離的完整步驟。', '圖卡', ['新病人', 'CAPD'], '115/06/01'],
       ['換液技術', '正確洗手七步驟', '換液與換藥前的洗手方法與時機。', '影片 3 分鐘', ['新病人'], '115/02/10'],
@@ -330,7 +330,7 @@ class Component extends DCLogic {
     return v;
   }
 }
-DC.mount(Component, {"brand": "#7A3E78"});
+DC.mount(Component, {"brand": "#0E3B5C"});
 </script>
 </body>
 </html>

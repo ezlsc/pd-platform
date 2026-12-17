@@ -79,7 +79,7 @@ button,input{font-family:inherit}
 <span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">醫師看診</span>
 <a href="DoctorNote.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">醫師記錄</a>
 <span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">檢驗檢查查詢</span>
-<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #5B2558; font-weight: 700; background: #F1E4F0; text-decoration: none">血液血清檢驗</a>
+<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #0A2E48; font-weight: 700; background: #E1ECF5; text-decoration: none">血液血清檢驗</a>
 <a href="Exams.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">特殊檢查報告</a>
 <a href="Surveillance.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">感染途徑監控</a>
 <span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">透析品質評估</span>
@@ -105,11 +105,11 @@ button,input{font-family:inherit}
 </tr>
 </thead>
 <tbody>
-<tr style="background: #FBF7FB">
+<tr style="background: #F6F9FC">
 <th scope="row" colspan="3" style="padding: 8px 10px; border-bottom: 1px solid #EEF2F5; text-align: left; font-size: 13px">醫師確認</th>
 <td data-dc-for="{{docConfirm}}" data-dc-as="c" style="padding: 8px 6px; border-bottom: 1px solid #EEF2F5; font-size: 13px; color: {{c.color}}">{{c.text}}</td>
 </tr>
-<tr style="background: #FBF7FB">
+<tr style="background: #F6F9FC">
 <th scope="row" colspan="3" style="padding: 8px 10px; border-bottom: 1px solid #D9E2E8; text-align: left; font-size: 13px">護理師確認</th>
 <td data-dc-for="{{nurseConfirm}}" data-dc-as="c" style="padding: 8px 6px; border-bottom: 1px solid #D9E2E8; font-size: 13px; color: {{c.color}}">{{c.text}}</td>
 </tr>
@@ -143,7 +143,7 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { months: 6, item: 'Alb' }; }
   _dcRv() {
     var self = this, st = this.state;
-    var brand = this.props.brand ?? '#7A3E78';
+    var brand = this.props.brand ?? '#0E3B5C';
     var allMonths = ['114年12月', '115年01月', '115年02月', '115年03月', '115年04月', '115年05月', '115年06月', '115年07月', '115年08月', '115年09月', '115年10月', '115年11月'];
     var n = st.months, start = 12 - n;
     var months = allMonths.slice(start);
@@ -167,7 +167,7 @@ class Component extends DCLogic {
         ['Ferritin', 100, 500, 'ng/mL', [_, _, 320, _, _, 290, _, _, 260, _, _, 240]],
         ['TSAT', 20, 50, '%', [_, _, 28, _, _, 24, _, _, 21, _, _, 18]]
       ]},
-      { title: '腎功能／電解質', bg: '#F5EFF6', fg: '#3B1C3A', line: '#E2D3E5', rows: [
+      { title: '腎功能／電解質', bg: '#EEF4F9', fg: '#082338', line: '#CBDCEA', rows: [
         ['BUN', '', '', 'mg/dL', [52, 55, 50, 54, 57, 53, 56, 58, 54, 57, 61, 59]],
         ['Cre', '', '', 'mg/dL', [9.8, 9.9, 10.1, 10.0, 10.3, 10.2, 10.4, 10.6, 10.5, 10.7, 11.0, 10.9]],
         ['Na', 135, 145, 'mmol/L', [138, 137, 139, 136, 137, 138, 136, 137, 135, 136, 133, 136]],
@@ -227,7 +227,7 @@ class Component extends DCLogic {
         if (name === st.item) trendSrc = { name: name, lo: lo, hi: hi, unit: unit, vals: vs };
         return {
           name: name, unit: unit, range: name === 'TEMP' ? '' : fmtRange(lo, hi),
-          selBg: name === st.item ? '#F1E4F0' : '#FFFFFF',
+          selBg: name === st.item ? '#E1ECF5' : '#FFFFFF',
           pick: function () { self.setState({ item: name }); },
           cells: vs.map(function (v) {
             if (v === null) return { text: '＋', bg: 'transparent', fg: '#9AA5B1', weight: '400' };
@@ -271,7 +271,7 @@ class Component extends DCLogic {
       docConfirm: conf(docNames), nurseConfirm: conf(nurseNames),
       periods: [['近半年', 6], ['近一年', 12]].map(function (p) {
         var on = st.months === p[1];
-        return { label: p[0], bg: on ? '#E3D3E2' : 'transparent', fg: on ? '#3B1C3A' : '#334E68', weight: on ? '700' : '400', pick: function () { self.setState({ months: p[1] }); } };
+        return { label: p[0], bg: on ? '#CDDDEA' : 'transparent', fg: on ? '#082338' : '#334E68', weight: on ? '700' : '400', pick: function () { self.setState({ months: p[1] }); } };
       })
     };
   }
@@ -291,7 +291,7 @@ class Component extends DCLogic {
     return v;
   }
 }
-DC.mount(Component, {"brand": "#7A3E78"});
+DC.mount(Component, {"brand": "#0E3B5C"});
 </script>
 </body>
 </html>

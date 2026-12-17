@@ -81,14 +81,14 @@ button,input,select{font-family:inherit}
 <a href="Infection.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">導管併發症</a>
 <a href="Complication.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">腹膜透析併發症</a>
 <a href="PET.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">腹膜功能評估（PET）</a>
-<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #5B2558; font-weight: 700; background: #F1E4F0; text-decoration: none">24 小時透析量評估</a>
+<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #0A2E48; font-weight: 700; background: #E1ECF5; text-decoration: none">24 小時透析量評估</a>
 <span style="padding: 12px 16px 6px; font-size: 13px; font-weight: 700; color: {{brand}}">醫療批價</span>
 <a href="Billing.html" style="display: flex; align-items: center; min-height: 40px; margin: 0 8px; padding: 0 20px; border-radius: 6px; font-size: 14px; color: #1F2933; text-decoration: none">批價作業</a>
 </aside>
 
 <main style="flex: 999 1 900px; min-width: 0; box-sizing: border-box; padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 14px">
 
-<div style="display: flex; align-items: baseline; gap: 12px; padding-bottom: 4px; border-bottom: 2px solid {{brand}}"><h1 style="margin: 0; font-size: 24px; color: #3B1C3A">24 小時透析量評估</h1></div>
+<div style="display: flex; align-items: baseline; gap: 12px; padding-bottom: 4px; border-bottom: 2px solid {{brand}}"><h1 style="margin: 0; font-size: 24px; color: #082338">24 小時透析量評估</h1></div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
 
@@ -182,7 +182,7 @@ class Component extends DCLogic {
   }
   _dcRv() {
     var self = this, st = this.state;
-    var brand = this.props.brand ?? '#7A3E78';
+    var brand = this.props.brand ?? '#0E3B5C';
     var blank = { date: '', wt: 0, ht: 0, male: 1, age: 0, bun: 0, scr: 0, dVol: 0, uVol: 0, dBun: 0, uBun: 0, dCr: 0, uCr: 0 };
     var c = st.sel >= 0 ? st.recs[st.sel] : (st.draft || blank);
     var update = function (patch) {
@@ -229,12 +229,12 @@ class Component extends DCLogic {
       { title: 'Residual Renal Clearance（殘腎清除率）', bg: '#FFF7E6', fg: '#7C2D12', items: [card('Ccr', f2(k.ccr), 'mL/min'), card('CBun', f2(k.cbun), 'mL/min')] },
       { title: 'Kt/V urea', bg: '#E8F3F8', fg: '#0B4A52', items: [card('腹膜 Kt/V', f2(k.ktvP), '/週'), card('殘餘腎功能 Kt/V', f2(k.ktvR), '/週'),
         card('總和 Kt/V', f2(k.ktv), '/週', ktvOk ? '已達目標 ≥ 1.7' : '未達目標 ≥ 1.7', ktvOk)] },
-      { title: 'WCC（Weekly Creatinine Clearance）', bg: '#F5EFF6', fg: '#3B1C3A', items: [card('腹膜廓清率', f2(k.wP), 'L/週'), card('殘餘腎功能', f2(k.wR), 'L/週'),
+      { title: 'WCC（Weekly Creatinine Clearance）', bg: '#EEF4F9', fg: '#082338', items: [card('腹膜廓清率', f2(k.wP), 'L/週'), card('殘餘腎功能', f2(k.wR), 'L/週'),
         card('總和廓清率', f2(k.wT), 'L/週'), card('標準化總和廓清率', f2(k.wN), 'L/週/1.73m²', wOk ? '已達目標 ≥ 50' : '未達目標 ≥ 50', wOk)] },
       { title: '其他', bg: '#F0F4F8', fg: '#102A43', items: [card('nPCR', f2(k.npcr), 'g/kg/day'), card('UNA', f2(k.una), 'g/day'), card('PNA', f2(k.pna), 'g/day', '公式待確認'), card('nPNA', f2(k.npna), 'g/kg/day', '公式待確認')] }
     ];
     var list = st.recs.map(function (r, i) { var on = st.sel === i; return { date: r.date, ktv: 'Kt/V ' + f2(calc(r).ktv), bg: on ? brand : '#FFFFFF', fg: on ? '#FFFFFF' : '#1F2933', weight: on ? '700' : '400', pick: function () { self.setState({ sel: i }); } }; });
-    var compare = st.recs.map(function (r, i) { var q = calc(r); return { date: r.date, p: f2(q.ktvP), r: f2(q.ktvR), t: f2(q.ktv), tColor: q.ktv >= 1.7 ? '#0B5E66' : '#B45309', w: f2(q.wN), wColor: q.wN >= 50 ? '#1F2933' : '#B45309', u: Math.round(r.uVol * 1000) + ' mL', bg: st.sel === i ? '#F7F0F7' : '#FFFFFF' }; });
+    var compare = st.recs.map(function (r, i) { var q = calc(r); return { date: r.date, p: f2(q.ktvP), r: f2(q.ktvR), t: f2(q.ktv), tColor: q.ktv >= 1.7 ? '#0B5E66' : '#B45309', w: f2(q.wN), wColor: q.wN >= 50 ? '#1F2933' : '#B45309', u: Math.round(r.uVol * 1000) + ' mL', bg: st.sel === i ? '#F0F5FA' : '#FFFFFF' }; });
     return { brand: brand, c: c, body: body, inputs: inputs, outs: outs, list: list, compare: compare,
       setDate: function (e) { update({ date: e.target.value }); },
       clear: function () { self.setState({ sel: -1, draft: null }); } };
@@ -255,7 +255,7 @@ class Component extends DCLogic {
     return v;
   }
 }
-DC.mount(Component, {"brand": "#7A3E78"});
+DC.mount(Component, {"brand": "#0E3B5C"});
 </script>
 </body>
 </html>

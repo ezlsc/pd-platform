@@ -121,10 +121,10 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { scope: 0, q: '', removed: [] }; }
   _dcRv() {
     var self = this;
-    var brand = this.props.brand ?? '#7A3E78';
+    var brand = this.props.brand ?? '#0E3B5C';
     var scopes = ['當班病患', '主護病患', '查詢病患'].map(function (label, i) {
       var on = self.state.scope === i;
-      return { label: label, bg: on ? '#E3D3E2' : 'transparent', fg: on ? '#3B1C3A' : '#334E68', weight: on ? '700' : '400', pick: function () { self.setState({ scope: i }); } };
+      return { label: label, bg: on ? '#CDDDEA' : 'transparent', fg: on ? '#082338' : '#334E68', weight: on ? '700' : '400', pick: function () { self.setState({ scope: i }); } };
     });
     var base = [
       { checkin: '', date: '115/11/04', slot: '上午', name: '林秀琴', mrn: 'PD0000124', source: '門診', bed: '無', doctor: '吳醫師', nurse: '陳護理師', mode: 'CAPD', transfer: '2027/02/14', fall: true, dnr: false, iso: false, hiv: '陰', hbs: '陰', hcv: '陰', kt: '已登錄' },
@@ -177,7 +177,7 @@ class Component extends DCLogic {
     return v;
   }
 }
-DC.mount(Component, {"brand": "#7A3E78"});
+DC.mount(Component, {"brand": "#0E3B5C"});
 </script>
 </body>
 </html>
