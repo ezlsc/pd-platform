@@ -38,7 +38,7 @@ button{font-family:inherit}
 <div style="background: #FFFFFF; border-bottom: 1px solid #D9E2E8; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 24px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
 <div role="group" aria-label="病人類別" style="display: flex; flex-wrap: wrap; background: #EEF2F5; border-radius: 6px; padding: 3px">
-<button data-dc-for="{{cats}}" data-dc-as="c" type="button" aria-pressed="{{c.on}}" onclick="{{c.pick}}" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 4px; font-size: 15px; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}; font-weight: {{c.weight}}">{{c.label}}</button>
+<button data-dc-for="{{cats}}" data-dc-as="c" type="button" aria-pressed="{{c.on}}" onclick="{{c.pick}}" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 4px; font-size: 15px; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}; font-weight: {{c.weight}}">{{c.label}}<span style="margin-left: 6px; display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 10px; background: {{c.nBg}}; color: {{c.nFg}}; font-size: 12px; font-weight: 700">{{c.n}}</span></button>
 </div>
 <div role="group" aria-label="期間" style="display: flex; background: #EEF2F5; border-radius: 6px; padding: 3px">
 <button data-dc-for="{{periods}}" data-dc-as="c" type="button" aria-pressed="{{c.on}}" onclick="{{c.pick}}" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 4px; font-size: 15px; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}; font-weight: {{c.weight}}">{{c.label}}</button>
@@ -135,12 +135,18 @@ class Component extends DCLogic {
     base.forEach(function (r, i) { r.kt = ktList[i]; r.sex = sexList[i]; r.intake = intakeList[i]; });
     var soon = ['2026/11/20', '2026/11/09'];
     var lab = function (v) { return v === '陽' ? '#9A3412' : (v === '未' ? '#52606D' : '#334E68'); };
-    var CAT = { '回診病患': ['門診', '新訓', '居家'], '總表清單': null, '住院病人': ['住院'], '急診清單': ['急診'], '手動新增': ['手動'] };
+    var src = function (list) { return function (r) { return list.indexOf(r.source) >= 0; }; };
+    var CAT = { '回診病患': src(['門診', '新訓', '居家']), '總表清單': null, '住院病人': src(['住院']), '急診清單': src(['急診']), '手動新增': src(['手動']),
+      '腹膜炎治療中': function (r) { return r.perit === 'active'; },
+      'Kt/V 未達標': function (r) { var k = parseFloat(r.ktv); return !isNaN(k) && k < 1.7; },
+      '新病人訓練中': src(['新訓']) };
+    var ALERT = { '腹膜炎治療中': ['#FDE2E2', '#991B1B'], 'Kt/V 未達標': ['#FEF3C7', '#92400E'], '新病人訓練中': ['#D7EFEF', '#0B5E66'] };
     var tab = function (list, key) { return list.map(function (l) { var on = st[key] === l; return { label: l, on: on ? 'true' : 'false', bg: on ? '#D5E4EA' : 'transparent', fg: on ? '#102A43' : '#334E68', weight: on ? '700' : '400', pick: function () { var p = {}; p[key] = l; self.setState(p); } }; }); };
     var cats = tab(Object.keys(CAT), 'cat'), periods = tab(['今日', '本週', '本月'], 'period');
+    cats.forEach(function (c) { var f = CAT[c.label], a = ALERT[c.label]; c.n = f ? base.filter(f).length : base.length; c.nBg = a ? a[0] : '#FFFFFF'; c.nFg = a ? a[1] : '#52606D'; });
     var q = (st.q || '').trim();
     base.forEach(function (r) { if (st.checked[r.name]) r.checkin = st.checked[r.name]; });
-    base = base.filter(function (r) { return (!CAT[st.cat] || CAT[st.cat].indexOf(r.source) >= 0) && (!q || r.name.indexOf(q) >= 0 || r.mrn.indexOf(q) >= 0); });
+    base = base.filter(function (r) { return (!CAT[st.cat] || CAT[st.cat](r)) && (!q || r.name.indexOf(q) >= 0 || r.mrn.indexOf(q) >= 0); });
     var rows = base.map(function (r) {
       var e = parseInt(r.exit, 10);
       var ktvNum = parseFloat(r.ktv);
