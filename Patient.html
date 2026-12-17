@@ -15,7 +15,7 @@ button,input,select,textarea{font-family:inherit}
 <div id="dc-root"></div>
 <template id="dc-tpl">
 
-<div style="min-height: 2040px; display: flex; flex-direction: column; background: #F3F6F8; width: 3122px; height: 1836px">
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F3F6F8">
 
 <header style="background: {{brand}}; color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; min-height: 64px">
 <div style="display: flex; align-items: center; gap: 14px">
@@ -87,11 +87,11 @@ button,input,select,textarea{font-family:inherit}
 
 <div style="flex: 999 1 640px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px">
 
-<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">
 
-<section style="background: #FFFFFF; border: 1px solid #F0CFD8; border-radius: 8px; overflow: hidden; width: fit-content; max-width: 100%">
+<section style="background: #FFFFFF; border: 1px solid #F0CFD8; border-radius: 8px; overflow: hidden; flex: 3 1 420px; min-width: 0">
 <h2 style="margin: 0; padding: 10px 16px; background: #FBEFF2; color: #7F1D3A; font-size: 16px">生理檢查</h2>
-<div style="padding: 14px 16px; display: grid; grid-template-columns: repeat(6, 150px); gap: 12px 16px">
+<div style="padding: 14px 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px">
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">體重 BW (kg)<input type="text" value="65.1" style="min-height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; color: #1F2933"></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">血壓 BP (mmHg)<input type="text" value="146/88" style="min-height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; color: #1F2933"></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">脈搏 PR (次/分)<input type="text" value="78" style="min-height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; color: #1F2933"></label>
@@ -101,10 +101,10 @@ button,input,select,textarea{font-family:inherit}
 </div>
 </section>
 
-<section style="background: #FFFFFF; border: 1px solid #E2D3E5; border-radius: 8px; overflow: hidden; width: fit-content; max-width: 100%">
+<section style="background: #FFFFFF; border: 1px solid #E2D3E5; border-radius: 8px; overflow: hidden; flex: 2 1 300px; min-width: 0">
 <h2 style="margin: 0; padding: 10px 16px; background: #F5EFF6; color: #3B1C3A; font-size: 16px">傷口評估</h2>
 <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: grid; grid-template-columns: repeat(4, 180px); gap: 12px 16px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px">
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">導管出口<select style="min-height: 40px; padding: 0 8px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #1F2933"><option>乾淨</option><option>發紅</option><option>結痂</option><option>有分泌物</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">植管傷口<select style="min-height: 40px; padding: 0 8px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #1F2933"><option>已癒合</option><option>乾淨</option><option>滲液</option><option>紅腫</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">皮下隧道<select style="min-height: 40px; padding: 0 8px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #1F2933"><option>無腫脹</option><option>腫脹</option><option>壓痛</option></select></label>
@@ -113,9 +113,9 @@ button,input,select,textarea{font-family:inherit}
 </div>
 </section>
 
-<section style="background: #FFFFFF; border: 1px solid #C7DFEA; border-radius: 8px; overflow: hidden; width: fit-content; max-width: 100%">
+<section style="background: #FFFFFF; border: 1px solid #C7DFEA; border-radius: 8px; overflow: hidden; flex: 4 1 520px; min-width: 0">
 <h2 style="margin: 0; padding: 10px 16px; background: #E8F3F8; color: #0B4A52; font-size: 16px">透析狀態</h2>
-<div style="padding: 14px 16px; display: grid; grid-template-columns: repeat(4, 160px); gap: 12px 16px">
+<div style="padding: 14px 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px">
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">透析液灌入<select style="min-height: 40px; padding: 0 8px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #1F2933"><option>正常</option><option>緩慢</option><option>無法灌入</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">透析液引流<select style="min-height: 40px; padding: 0 8px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #1F2933"><option>正常</option><option>緩慢</option><option>引流不完全</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">處置<select style="min-height: 40px; padding: 0 8px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #1F2933"><option>無</option><option>調整姿勢</option><option>改善便秘</option><option>安排 KUB</option></select></label>
@@ -130,9 +130,9 @@ button,input,select,textarea{font-family:inherit}
 
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch">
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">
 
-<section style="background: #FFFFFF; border: 1px solid #C7DFEA; border-radius: 8px; overflow: hidden">
+<section style="background: #FFFFFF; border: 1px solid #C7DFEA; border-radius: 8px; overflow: hidden; flex: 4 1 520px; min-width: 0">
 <h2 style="margin: 0; padding: 10px 16px; background: #E8F3F8; color: #0B4A52; font-size: 16px">透析處方</h2>
 <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; align-items: end">
@@ -153,7 +153,7 @@ button,input,select,textarea{font-family:inherit}
 </div>
 </section>
 
-<section style="background: #FFFFFF; border: 1px solid #C7DFEA; border-radius: 8px; overflow: hidden">
+<section style="background: #FFFFFF; border: 1px solid #C7DFEA; border-radius: 8px; overflow: hidden; flex: 3 1 360px; min-width: 0">
 <h2 style="margin: 0; padding: 10px 16px; background: #E8F3F8; color: #0B4A52; font-size: 16px">特殊檢查</h2>
 <div style="padding: 8px 4px 12px">
 <table style="width: 100%; border-collapse: collapse">
@@ -169,7 +169,7 @@ button,input,select,textarea{font-family:inherit}
 </div>
 </section>
 
-<section style="background: #FFFFFF; border: 1px solid #E2D3E5; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<section style="background: #FFFFFF; border: 1px solid #E2D3E5; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; flex: 3 1 360px; min-width: 0">
 <div style="padding: 6px 8px 6px 16px; background: #F5EFF6; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; color: #3B1C3A; font-size: 16px">特殊交班</h2><button type="button" style="min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: {{brand}}; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer" onclick="{{dcAct}}" data-act="送出交班">送出交班</button></div>
 <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1">
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606D">交班內容<textarea rows="5" style="box-sizing: border-box; padding: 8px 10px; border: 1px solid #BCCCDC; border-radius: 6px; font-size: 15px; color: #1F2933; resize: vertical">體重較乾體重增加 1.1 kg、眼瞼水腫，已衛教限水限鹽；下週回診追蹤體重與血壓。</textarea></label>
@@ -182,10 +182,10 @@ button,input,select,textarea{font-family:inherit}
 
 </div>
 
-<section aria-label="近 7 日趨勢" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%">
+<section aria-label="近 7 日趨勢" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; width: 100%">
 <div data-dc-for="{{charts}}" data-dc-as="c" style="background: #FFFFFF; border: 1px solid #D9E2E8; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 15px">{{c.title}}</h2><span style="font-size: 13px; color: #52606D">最近 <b style="font-size: 18px; color: {{c.lastColor}}">{{c.last}}</b> {{c.unit}}</span></div>
-<svg role="img" aria-label="{{c.aria}}" width="100%" height="400" viewbox="0 0 300 150" preserveaspectratio="none" style="display: block">
+<svg role="img" aria-label="{{c.aria}}" width="100%" viewbox="0 0 300 150" preserveaspectratio="none" style="display: block; height: auto; aspect-ratio: 2 / 1">
 <line x1="34" y1="{{c.refY}}" x2="292" y2="{{c.refY}}" stroke="{{c.refColor}}" stroke-width="1.5" stroke-dasharray="5 4"></line>
 <text x="290" y="{{c.refLabelY}}" font-size="10" text-anchor="end" fill="{{c.refColor}}">{{c.refLabel}}</text>
 <text x="2" y="20" font-size="10" fill="#52606D">{{c.yMax}}</text>
